@@ -5,192 +5,207 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>INDEPROW - Audit Power | Telkomsel Sorong</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f3f5f8;color:#111827}
-header{background:#0f172a;color:#fff;padding:16px 14px 14px;position:sticky;top:0;z-index:20}
-.top{display:flex;gap:12px;align-items:center;max-width:980px;margin:0 auto}
-.logo{width:48px;height:48px;border-radius:12px;background:#e30613;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;flex-shrink:0}
-h1{margin:0;font-size:22px;letter-spacing:.5px} h1 span{color:#fbbf24}
-.sub{font-size:12.5px;opacity:.9;margin-top:2px}
-.tag{display:inline-block;margin-top:8px;background:#1e293b;border:1px solid #334155;padding:5px 9px;border-radius:999px;font-size:11.5px}
-.wrap{max-width:980px;margin:0 auto;padding:14px 12px 120px}
-.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.card h2{margin:0 0 4px;font-size:16px} .muted{color:#6b7280;font-size:12.5px;line-height:1.5}
-label{display:block;font-size:12.5px;font-weight:700;margin:10px 0 4px}
-input,select,textarea{width:100%;padding:10px 11px;border:1px solid #d1d5db;border-radius:10px;font-size:14px;background:#fff}
-input:focus,select:focus,textarea:focus{outline:2px solid #e30613;outline-offset:1px;border-color:#e30613}
-textarea{min-height:70px;resize:vertical}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
-@media(max-width:640px){.grid2,.grid3,.grid4{grid-template-columns:1fr 1fr}.top{flex-direction:row}}
-@media(max-width:420px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+:root{--red:#e30613;--navy:#0f172a;--line:#e5e7eb;--mut:#6b7280;--bg:#f4f6f8}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#111827}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:30}
+.head{max-width:960px;margin:0 auto;padding:12px 14px 10px;display:flex;gap:12px;align-items:center}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;flex-shrink:0}
+h1{margin:0;font-size:20px;letter-spacing:.4px} h1 span{color:#fbbf24}
+.sub{font-size:12px;opacity:.85;margin-top:2px}
+.progress{height:5px;background:#1e293b} .bar{height:100%;background:var(--red);width:0%;transition:width .3s}
+.wrap{max-width:960px;margin:0 auto;padding:14px 12px 130px}
+.topmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.card-head{padding:14px 14px 10px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.num{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0}
+.card-head h2{margin:0;font-size:15.5px} .card-head p{margin:3px 0 0;color:var(--mut);font-size:12.5px;line-height:1.4}
+.chev{margin-left:auto;font-size:18px;color:var(--mut)}
+.card-body{padding:0 14px 14px}
+label{display:block;font-size:12px;font-weight:800;letter-spacing:.2px;text-transform:uppercase;color:#374151;margin:12px 0 5px}
+label span{font-weight:500;text-transform:none;color:var(--mut);letter-spacing:0}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d1d5db;border-radius:11px;font-size:14px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+textarea{min-height:64px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.mini{font-size:12px;color:var(--mut);line-height:1.5}
+.tablebox{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}
+.thead{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;background:#f8fafc;padding:9px 10px;font-size:12px;font-weight:800}
+.trow{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;padding:8px 10px;border-top:1px solid var(--line);align-items:center;gap:8px}
+.trow input{padding:9px 8px}
+.trow span{font-size:12.5px;font-weight:700}
+@media(max-width:520px){.thead{display:none}.trow{grid-template-columns:1fr 1fr}.trow span{grid-column:1 / -1}}
+.subcard{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:#fcfcfd}
+.subcard b{font-size:13.5px}
+.chip{display:inline-flex;gap:7px;align-items:center;background:#f8fafc;border:1px solid var(--line);padding:9px 11px;border-radius:999px;font-size:13px;margin:5px 5px 0 0;cursor:pointer}
+.chip input{width:16px;height:16px;accent-color:var(--red)}
+.chip.on{background:#fef2f2;border-color:#fecaca}
 .row{display:flex;gap:8px;flex-wrap:wrap}
-button{border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer;font-size:14px}
-.btn-red{background:#e30613;color:#fff} .btn-dark{background:#111827;color:#fff} .btn-white{background:#fff;border:1px solid #d1d5db;color:#111827} .btn-green{background:#059669;color:#fff} .btn-amber{background:#f59e0b;color:#111827}
-.small{font-size:12px;padding:8px 10px}
-.chip{display:inline-flex;gap:6px;align-items:center;background:#f8fafc;border:1px solid #e5e7eb;padding:7px 9px;border-radius:999px;font-size:12.5px;margin:4px 4px 0 0}
-.chip input{width:auto}
-.pill{display:inline-block;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800}
-.pill-ok{background:#dcfce7;color:#166534} .pill-wait{background:#fef9c3;color:#92400e} .pill-err{background:#fee2e2;color:#991b1b}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;padding:10px 12px;z-index:30}
-.sticky-inner{max-width:980px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap}
-.sticky-inner button{flex:1;min-width:140px}
+button{border:0;border-radius:11px;padding:11px 14px;font-weight:800;cursor:pointer;font-size:14px}
+.btn-red{background:var(--red);color:#fff} .btn-dark{background:var(--navy);color:#fff} .btn-white{background:#fff;border:1px solid #d1d5db;color:#111827} .btn-green{background:#059669;color:#fff} .btn-amber{background:#f59e0b;color:#111827}
+.small{font-size:12px;padding:8px 11px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px;z-index:40}
+.sticky-inner{max-width:960px;margin:0 auto;display:flex;gap:8px}
+.sticky-inner button{flex:1}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;font-size:13.5px}
 pre{background:#0f172a;color:#e5e7eb;padding:12px;border-radius:10px;overflow:auto;font-size:11.5px;line-height:1.5;white-space:pre-wrap}
-.history-item{border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-top:8px}
+.hist{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
 .badge{font-size:11px;background:#eff6ff;color:#1d4ed8;padding:3px 7px;border-radius:999px;font-weight:800}
-details{margin-top:10px} summary{cursor:pointer;font-weight:800}
 .hidden{display:none}
+.auto-field[readonly]{background:#f0f9ff;border-color:#bae6fd;color:#0c4a6e}
+.site-ok{color:#15803d;font-weight:700} .site-no{color:#b45309;font-weight:700}
 </style>
 </head>
 <body>
 <header>
-<div class="top">
+<div class="head">
 <div class="logo">W</div>
-<div>
-<h1>INDE<span>PROW</span> <span style="font-size:12px;background:#e30613;padding:3px 7px;border-radius:999px">AUDIT POWER</span></h1>
-<div class="sub">Integrated Network Data Efisiensi Power Reporting Operasi Workflow &bull; Telkomsel Sorong &bull; Network Operation Productivity</div>
-<div class="tag">Indeprow, Kerja Pro, Data Nyambung.</div>
+<div style="flex:1;min-width:0">
+<h1>INDE<span>PROW</span> <span style="font-size:11px;background:#e30613;padding:3px 7px;border-radius:999px;letter-spacing:0">AUDIT POWER</span></h1>
+<div class="sub">Telkomsel Sorong &bull; Integrated Network Data Efisiensi Power Reporting Operasi Workflow</div>
 </div>
 </div>
+<div class="progress"><div class="bar" id="bar"></div></div>
 </header>
 
 <div class="wrap">
+<div class="topmeta">
+<span class="pill"><span class="dot"></span><span id="statLocal">Lokal: 0</span></span>
+<span class="pill" id="statLast">Terakhir: -</span>
+<span class="pill" id="draftInfo">Draft: -</span>
+<span class="pill" id="connStatus">Sheet: Belum tersambung</span>
+</div>
 
-<div class="card">
-<h2>1. Koneksi ke Google Sheet</h2>
-<p class="muted">Database: <b>PROW Database</b> &mdash; <a href="https://docs.google.com/spreadsheets/d/1hrv2APNCmdz1T-ieWF7ZOcZyDdBvUqDPRSX8w7V4jVk/edit?usp=sharing" target="_blank" rel="noopener">Buka Sheet</a><br>File ini 1 halaman HTML, siap upload ke GitHub Pages. Tanpa Apps Script pun tetap bisa simpan lokal + salin baris untuk tempel manual ke Sheet.</p>
-<label>URL Web App Apps Script (isi setelah deploy, tersimpan di HP ini saja)</label>
+<!-- PENGATURAN - DILIPAT -->
+<details id="adminSettings" style="display:none" hidden>
+<summary>Pengaturan &amp; Koneksi Sheet &mdash; Admin Only</summary>
+<p class="mini">Database: <b>PROW Database - Sheet POWERDATA</b> &mdash; <a href="https://docs.google.com/spreadsheets/d/1hrv2APNCmdz1T-ieWF7ZOcZyDdBvUqDPRSX8w7V4jVk/edit?usp=sharing" target="_blank" rel="noopener">Buka Sheet</a><br>File ini 1 halaman, siap upload ke GitHub Pages.</p>
+<label>URL Web App Apps Script</label>
 <input id="appsUrl" placeholder="https://script.google.com/macros/s/XXXX/exec">
-<div class="row" style="margin-top:8px">
-<button class="btn-dark small" onclick="saveConfig()">Simpan URL</button>
-<button class="btn-white small" onclick="testConfig()">Tes Koneksi</button>
-<span id="connStatus" class="pill pill-wait">Belum dikonfigurasi</span>
-</div>
-<div class="row" style="margin-top:10px">
-<span class="pill pill-ok" id="statLocal">Lokal: 0</span>
-<span class="pill pill-wait" id="statLast">Terakhir: -</span>
-</div>
-<details><summary>Cara hubungkan 3 menit &mdash; klik untuk buka</summary>
-<ol class="muted" style="font-size:13px;line-height:1.7">
-<li>Buka Sheet PROW Database, buat sheet baru bernama <b>Audit Power</b>.</li>
-<li>Tempel header di bawah ini sebagai Baris 1 di sheet Audit Power (sudah urut sesuai form).</li>
-<li>Di Sheet, klik <b>Extensions &gt; Apps Script</b>, hapus kode lama, tempel kode di bawah.</li>
-<li>Klik <b>Deploy &gt; New deployment &gt; Web app</b>, Execute as: Me, Who has access: Anyone, Deploy, Copy URL.</li>
-<li>Tempel URL itu di kolom di atas, Simpan URL, lalu Tes Koneksi.</li>
-</ol>
-<label>Header Baris 1 untuk Sheet Audit Power (klik Salin Header)</label>
-<textarea id="headerRow" readonly>timestamp|pic|input_by|site_id|site_name|cluster|kabupaten|oba|site_class|latitude|longitude|rectifier_jumlah|rectifier_1_baterai|rectifier_1_group|rectifier_1_tegangan|rectifier_1_arus|rectifier_2_baterai|rectifier_2_group|rectifier_2_tegangan|rectifier_2_arus|rectifier_3_baterai|rectifier_3_group|rectifier_3_tegangan|rectifier_3_arus|mainpower_jenis|mainpower_daya|mainpower_phasa|mainpower_v_rn|mainpower_v_sn|mainpower_v_tn|mainpower_v_rs|mainpower_v_st|mainpower_v_rt|mainpower_i_r|mainpower_i_s|mainpower_i_t|mainpower_gn|acpdb_v_rn|acpdb_v_sn|acpdb_v_tn|acpdb_v_rs|acpdb_v_st|acpdb_v_rt|acpdb_i_r|acpdb_i_s|acpdb_i_t|acpdb_gn|genset_ada|genset_jumlah|genset_1_jenis|genset_1_kva|genset_1_kondisi|genset_1_v_phn|genset_1_v_phph|genset_1_gn_ats|genset_1_running|genset_1_kerusakan|genset_2_jenis|genset_2_kva|genset_2_kondisi|genset_2_v_phn|genset_2_v_phph|genset_2_gn_ats|genset_2_running|genset_2_kerusakan|genset_3_jenis|genset_3_kva|genset_3_kondisi|genset_3_v_phn|genset_3_v_phph|genset_3_gn_ats|genset_3_running|genset_3_kerusakan|sps_daya_panel|sps_jumlah_panel|sps_panel_bagus|sps_panel_rusak|sps_konektor_karatan|sps_tegangan_output|sps_gn|sps_owner|alarm_main_fail|alarm_recti_fail|alarm_low_batt|alarm_high_temp|alarm_batt_stolen|alarm_door_recti|alarm_door_bts|alarm_genset_running|catatan|root_cause|action_plan|foto_link</textarea>
-<button class="btn-white small" onclick="copyHeader()">Salin Header</button>
-<label>Kode Apps Script (tempel di Extensions &gt; Apps Script)</label>
-<pre id="appsCode">function doPost(e){
-  try{
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sh = ss.getSheetByName('Audit Power') || ss.getSheets()[0];
-    var lastCol = sh.getLastColumn() || 1;
-    var headers = sh.getRange(1,1,1,lastCol).getValues()[0];
+<div class="row" style="margin-top:8px"><button class="btn-dark small" onclick="saveConfig()">Simpan URL</button><button class="btn-white small" onclick="testConfig()">Tes Koneksi</button><button class="btn-white small" onclick="copyHeader()">Salin Header Sheet</button><button class="btn-white small" onclick="copyAppsCode()">Salin Kode Apps Script</button></div>
+<textarea id="headerRow" style="display:none" readonly style="margin-top:10px">timestamp|pic|input_by|site_id|site_name|cluster|kabupaten|oba|site_class|latitude|longitude|rectifier_jumlah|rectifier_1_baterai_ok|rectifier_1_baterai_nok|rectifier_1_tegangan|rectifier_1_arus|rectifier_1_bcl|rectifier_1_baterai_config|rectifier_2_baterai_ok|rectifier_2_baterai_nok|rectifier_2_tegangan|rectifier_2_arus|rectifier_2_bcl|rectifier_2_baterai_config|rectifier_3_baterai_ok|rectifier_3_baterai_nok|rectifier_3_tegangan|rectifier_3_arus|rectifier_3_bcl|rectifier_3_baterai_config|mainpower_jenis|mainpower_daya|mainpower_phasa|mainpower_v_rn|mainpower_v_sn|mainpower_v_tn|mainpower_v_rs|mainpower_v_st|mainpower_v_rt|mainpower_i_r|mainpower_i_s|mainpower_i_t|mainpower_gn|acpdb_v_rn|acpdb_v_sn|acpdb_v_tn|acpdb_v_rs|acpdb_v_st|acpdb_v_rt|acpdb_i_r|acpdb_i_s|acpdb_i_t|acpdb_gn|genset_ada|genset_jumlah|genset_1_jenis|genset_1_kva|genset_1_kondisi|genset_1_v_phn|genset_1_v_phph|genset_1_gn_ats|genset_1_running|genset_1_kerusakan|genset_2_jenis|genset_2_kva|genset_2_kondisi|genset_2_v_phn|genset_2_v_phph|genset_2_gn_ats|genset_2_running|genset_2_kerusakan|genset_3_jenis|genset_3_kva|genset_3_kondisi|genset_3_v_phn|genset_3_v_phph|genset_3_gn_ats|genset_3_running|genset_3_kerusakan|sps_daya_panel|sps_jumlah_panel|sps_panel_bagus|sps_panel_rusak|sps_konektor_karatan|sps_tegangan_output|sps_gn|sps_owner|alarm_main_fail|alarm_recti_fail|alarm_low_batt|alarm_high_temp|alarm_batt_stolen|alarm_door_recti|alarm_door_bts|alarm_genset_running|catatan|action_plan</textarea>
+<pre id="appsCode" style="display:none">// INDEPROW - Script Otomatis POWERDATA
+// Sheet: https://docs.google.com/spreadsheets/d/1hrv2APNCmdz1T-ieWF7ZOcZyDdBvUqDPRSX8w7V4jVk/edit
+// Cara pakai: Buka Sheet &gt; Extensions &gt; Apps Script &gt; hapus semua kode lama &gt; tempel kode ini &gt; Deploy &gt; New deployment &gt; Web app &gt; Execute as: Me &gt; Who has access: Anyone &gt; Deploy &gt; copy URL ke form INDEPROW
+
+var SHEET_ID = '1hrv2APNCmdz1T-ieWF7ZOcZyDdBvUqDPRSX8w7V4jVk';
+var SHEET_NAME = 'POWERDATA';
+var HEADERS = ['timestamp','pic','input_by','site_id','site_name','cluster','kabupaten','oba','site_class','latitude','longitude','rectifier_jumlah','rectifier_1_baterai_ok','rectifier_1_baterai_nok','rectifier_1_tegangan','rectifier_1_arus','rectifier_1_bcl','rectifier_1_baterai_config','rectifier_2_baterai_ok','rectifier_2_baterai_nok','rectifier_2_tegangan','rectifier_2_arus','rectifier_2_bcl','rectifier_2_baterai_config','rectifier_3_baterai_ok','rectifier_3_baterai_nok','rectifier_3_tegangan','rectifier_3_arus','rectifier_3_bcl','rectifier_3_baterai_config','mainpower_jenis','mainpower_daya','mainpower_phasa','mainpower_v_rn','mainpower_v_sn','mainpower_v_tn','mainpower_v_rs','mainpower_v_st','mainpower_v_rt','mainpower_i_r','mainpower_i_s','mainpower_i_t','mainpower_gn','acpdb_v_rn','acpdb_v_sn','acpdb_v_tn','acpdb_v_rs','acpdb_v_st','acpdb_v_rt','acpdb_i_r','acpdb_i_s','acpdb_i_t','acpdb_gn','genset_ada','genset_jumlah','genset_1_jenis','genset_1_kva','genset_1_kondisi','genset_1_v_phn','genset_1_v_phph','genset_1_gn_ats','genset_1_running','genset_1_kerusakan','genset_2_jenis','genset_2_kva','genset_2_kondisi','genset_2_v_phn','genset_2_v_phph','genset_2_gn_ats','genset_2_running','genset_2_kerusakan','genset_3_jenis','genset_3_kva','genset_3_kondisi','genset_3_v_phn','genset_3_v_phph','genset_3_gn_ats','genset_3_running','genset_3_kerusakan','sps_daya_panel','sps_jumlah_panel','sps_panel_bagus','sps_panel_rusak','sps_konektor_karatan','sps_tegangan_output','sps_gn','sps_owner','alarm_main_fail','alarm_recti_fail','alarm_low_batt','alarm_high_temp','alarm_batt_stolen','alarm_door_recti','alarm_door_bts','alarm_genset_running','catatan','action_plan'];
+
+function getPowerSheet() {
+  var ss = SpreadsheetApp.openById(SHEET_ID);
+  var sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET_NAME);
+  }
+  // Jika baris 1 kosong, tulis header otomatis
+  if (sh.getLastRow() === 0 || sh.getRange(1, 1, 1, 1).getValue() === '') {
+    sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+  }
+  return sh;
+}
+
+function doPost(e) {
+  try {
+    var sh = getPowerSheet();
     var data = JSON.parse(e.postData.contents);
-    var row;
-    if(headers[0]===''||headers.length===0){ row = Object.values(data); }
-    else { row = headers.map(function(h){ return data[h]!==undefined ? data[h] : ''; }); }
+    // Urutkan sesuai HEADERS, kalau field tidak ada isi ''
+    var row = HEADERS.map(function(h) {
+      var v = data[h];
+      if (v === undefined || v === null) return '';
+      return String(v);
+    });
     sh.appendRow(row);
     return ContentService.createTextOutput(JSON.stringify({result:'ok'})).setMimeType(ContentService.MimeType.JSON);
-  }catch(err){
-    return ContentService.createTextOutput(JSON.stringify({result:'error',message:String(err)})).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({result:'error', message: String(err)})).setMimeType(ContentService.MimeType.JSON);
   }
 }
-function doGet(){ return ContentService.createTextOutput('INDEPROW OK'); }</pre>
-<button class="btn-white small" onclick="copyAppsCode()">Salin Kode Apps Script</button>
+
+function doGet() {
+  return ContentService.createTextOutput('INDEPROW POWERDATA OK');
+}</pre>
+<p class="mini">Script otomatis POWERDATA: Tidak perlu buat sheet manual. Script akan buat sheet <b>POWERDATA</b> + header otomatis di Sheet ini. Caranya: Salin Kode Apps Script di atas, buka Sheet &gt; Extensions &gt; Apps Script &gt; tempel &gt; Deploy &gt; New deployment &gt; Web app &gt; Execute as: Me &gt; Who has access: Anyone &gt; Deploy &gt; copy URL &gt; tempel di atas &gt; Simpan URL &gt; Tes Koneksi.</p>
+<label style="margin-top:14px">DATASITE Sorong <span>&mdash; Format: SiteID,SiteName,Cluster,Kabupaten,OBA,SiteClass,Lat,Lng</span></label>
+<textarea id="datasiteText" rows="5"></textarea>
+<div class="row" style="margin-top:8px"><button class="btn-dark small" onclick="saveDatasite()">Simpan DATASITE</button><button class="btn-white small" onclick="resetDatasite()">Kembali ke Contoh</button></div>
 </details>
-</div>
 
 <form id="auditForm">
+<!-- LANGKAH 1 -->
 <div class="card">
-<h2>2. Info Audit &amp; Site</h2>
-<div class="grid2">
-<div><label>Tanggal &amp; Jam (otomatis)</label><input id="timestamp" readonly></div>
-<div><label>PIC *</label><select id="pic" required><option value="">Pilih PIC</option><option>Admin</option><option>Faulery</option><option>Rizal</option><option>Andi</option><option>Budi</option><option>Cezz</option><option>Firman</option><option>Haris</option><option>Iksan</option><option>Jufri</option><option>Muhaimin</option><option>Yusuf</option></select></div>
+<div class="card-head" onclick="toggleCard(this)"><div class="num">1</div><div><h2>Info Audit &amp; Site</h2><p>PIC, Site ID, dan lokasi.</p></div><div class="chev">&#9662;</div></div>
+<div class="card-body">
+<div class="g2"><div><label>Tanggal &amp; Jam</label><input id="timestamp" readonly></div><div><label>PIC *</label><select id="pic" required><option value="">Pilih PIC</option><option>Admin</option><option>Faulery</option><option>Rizal</option><option>Andi</option><option>Budi</option><option>Cezz</option><option>Firman</option><option>Haris</option><option>Iksan</option><option>Jufri</option><option>Muhaimin</option><option>Yusuf</option></select></div></div>
+<div class="g2"><div><label>Input By</label><input id="input_by" readonly placeholder="Otomatis dari PIC"></div><div><label>Site ID *</label><input id="site_id" list="siteList" placeholder="Ketik SRG001 / cari" required><datalist id="siteList"></datalist><div id="siteStatus" class="mini" style="margin-top:5px">Ketik Site ID, field di bawah akan terisi sendiri dari DATASITE.</div><label class="chip" style="margin-top:6px"><input type="checkbox" id="manualEdit"> EDIT MANUAL (BUKA KUNCI FIELD OTOMATIS)</label></div></div>
+<div class="g2"><div><label>Site Name</label><input id="site_name" class="auto-field"></div><div><label>Cluster</label><input id="cluster" class="auto-field"></div></div>
+<input type="hidden" id="oba" class="auto-field"><div class="g2"><div><label>Kabupaten</label><input id="kabupaten" class="auto-field" placeholder="Sorong"></div><div><label>Site Class</label><select id="site_class" class="auto-field"><option value="">-</option><option>Macro</option><option>Micro</option><option>Mini</option><option>Outdoor</option><option>Indoor</option></select></div></div>
+<div class="g2"><div><label>Latitude</label><input id="latitude" class="auto-field" placeholder="-0.88..."></div><div><label>Longitude</label><input id="longitude" class="auto-field" placeholder="131.29..."></div></div>
+<div class="row" style="margin-top:10px"><button type="button" class="btn-white small" onclick="getGPS()">Ambil GPS HP</button><span id="gpsInfo" class="mini"></span></div>
 </div>
-<div class="grid2">
-<div><label>Input By (ikut PIC)</label><input id="input_by" readonly placeholder="Otomatis dari PIC"></div>
-<div><label>Site ID *</label><input id="site_id" list="siteList" placeholder="Ketik SRG001 / cari" required><datalist id="siteList"></datalist></div>
-</div>
-<div class="grid2">
-<div><label>Site Name</label><input id="site_name"></div>
-<div><label>Cluster</label><input id="cluster"></div>
-</div>
-<div class="grid3">
-<div><label>Kabupaten</label><input id="kabupaten" placeholder="Sorong"></div>
-<div><label>OBA</label><input id="oba"></div>
-<div><label>Site Class</label><select id="site_class"><option value="">-</option><option>Macro</option><option>Micro</option><option>Mini</option><option>Outdoor</option><option>Indoor</option></select></div>
-</div>
-<div class="grid2">
-<div><label>Latitude</label><input id="latitude" placeholder="-0.88..."></div>
-<div><label>Longitude</label><input id="longitude" placeholder="131.29..."></div>
-</div>
-<button type="button" class="btn-white small" onclick="getGPS()">Ambil GPS HP</button>
-<span id="gpsInfo" class="muted"></span>
 </div>
 
+<!-- LANGKAH 2 -->
 <div class="card">
-<h2>3. Rectifier &amp; Baterai</h2>
+<div class="card-head" onclick="toggleCard(this)"><div class="num">2</div><div><h2>Rectifier &amp; Baterai</h2><p>Jumlah rectifier menentukan jumlah kartu yang muncul.</p></div><div class="chev">&#9662;</div></div>
+<div class="card-body">
 <label>Jumlah Rectifier</label>
-<select id="rectifier_jumlah"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option></select>
+<select id="rectifier_jumlah"><option value="1">1 Rectifier</option><option value="2">2 Rectifier</option><option value="3" selected>3 Rectifier</option></select>
 <div id="rectifierWrap"></div>
 </div>
-
-<div class="card">
-<h2>4. Mainpower &amp; ACPDB</h2>
-<div class="grid3">
-<div><label>Mainpower Jenis</label><select id="mainpower_jenis"><option>PLN</option><option>Genset Telkomsel</option><option>Genset TP</option><option>SPS</option><option>Corporate</option></select></div>
-<div><label>Daya Mainpower</label><input id="mainpower_daya" placeholder="Contoh: 11000 VA"></div>
-<div><label>Jumlah Phasa</label><select id="mainpower_phasa"><option value="3">3 Phasa</option><option value="1">1 Phasa</option></select></div>
-</div>
-<label>Mainpower - Tegangan Phase ke N (V)</label>
-<div class="grid3"><div><label>R - N</label><input id="mainpower_v_rn" type="number" step="0.01"></div><div class="phasa3"><label>S - N</label><input id="mainpower_v_sn" type="number" step="0.01"></div><div class="phasa3"><label>T - N</label><input id="mainpower_v_tn" type="number" step="0.01"></div></div>
-<label>Mainpower - Tegangan Antar Phasa (V)</label>
-<div class="grid3 phasa3wrap"><div><label>R - S</label><input id="mainpower_v_rs" type="number" step="0.01"></div><div><label>S - T</label><input id="mainpower_v_st" type="number" step="0.01"></div><div><label>R - T</label><input id="mainpower_v_rt" type="number" step="0.01"></div></div>
-<label>Mainpower - Arus (A) &amp; G-N (V)</label>
-<div class="grid4"><div><label>Arus R</label><input id="mainpower_i_r" type="number" step="0.01"></div><div class="phasa3"><label>Arus S</label><input id="mainpower_i_s" type="number" step="0.01"></div><div class="phasa3"><label>Arus T</label><input id="mainpower_i_t" type="number" step="0.01"></div><div><label>G - N</label><input id="mainpower_gn" type="number" step="0.01"></div></div>
-<hr>
-<label>ACPDB - Tegangan Phase ke N (V)</label>
-<div class="grid3"><div><label>R - N</label><input id="acpdb_v_rn" type="number" step="0.01"></div><div class="phasa3"><label>S - N</label><input id="acpdb_v_sn" type="number" step="0.01"></div><div class="phasa3"><label>T - N</label><input id="acpdb_v_tn" type="number" step="0.01"></div></div>
-<label>ACPDB - Tegangan Antar Phasa (V)</label>
-<div class="grid3 phasa3wrap"><div><label>R - S</label><input id="acpdb_v_rs" type="number" step="0.01"></div><div><label>S - T</label><input id="acpdb_v_st" type="number" step="0.01"></div><div><label>R - T</label><input id="acpdb_v_rt" type="number" step="0.01"></div></div>
-<label>ACPDB - Arus (A) &amp; G-N (V)</label>
-<div class="grid4"><div><label>Arus R</label><input id="acpdb_i_r" type="number" step="0.01"></div><div class="phasa3"><label>Arus S</label><input id="acpdb_i_s" type="number" step="0.01"></div><div class="phasa3"><label>Arus T</label><input id="acpdb_i_t" type="number" step="0.01"></div><div><label>G - N</label><input id="acpdb_gn" type="number" step="0.01"></div></div>
-<p class="muted">Jika Phasa = 1, kolom S dan T untuk Mainpower &amp; ACPDB disembunyikan. Genset tetap tampil 3 kotak.</p>
 </div>
 
+<!-- LANGKAH 3 -->
 <div class="card">
-<h2>5. Genset</h2>
-<div class="grid2">
-<div><label>Ada Genset?</label><select id="genset_ada"><option value="Tidak">Tidak</option><option value="Ya">Ya</option></select></div>
-<div><label>Jumlah Genset</label><select id="genset_jumlah"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
+<div class="card-head" onclick="toggleCard(this)"><div class="num">3</div><div><h2>Mainpower &amp; ACPDB</h2><p>Tegangan dan arus. Jika 1 Phasa, kolom S dan T sembunyi otomatis.</p></div><div class="chev">&#9662;</div></div>
+<div class="card-body">
+<div class="g3"><div><label>Mainpower Jenis</label><select id="mainpower_jenis"><option>PLN</option><option>Genset Telkomsel</option><option>Genset TP</option><option>SPS</option><option>Corporate</option></select></div><div><label>Daya Mainpower</label><input id="mainpower_daya" placeholder="11000 VA"></div><div><label>Jumlah Phasa</label><select id="mainpower_phasa"><option value="3">3 Phasa</option><option value="1">1 Phasa</option></select></div></div>
+
+<label>Mainpower &mdash; Tegangan (V)</label>
+<div class="tablebox"><div class="thead"><span></span><span>R</span><span>S</span><span>T</span></div>
+<div class="trow"><span>Phase ke N</span><input id="mainpower_v_rn" type="number" step="0.01" placeholder="R-N"><span class="phasa3"><input id="mainpower_v_sn" type="number" step="0.01" placeholder="S-N"></span><span class="phasa3"><input id="mainpower_v_tn" type="number" step="0.01" placeholder="T-N"></span></div>
+<div class="trow phasa3wrap"><span>Antar Phasa</span><input id="mainpower_v_rs" type="number" step="0.01" placeholder="R-S"><input id="mainpower_v_st" type="number" step="0.01" placeholder="S-T"><input id="mainpower_v_rt" type="number" step="0.01" placeholder="R-T"></div>
+<div class="trow"><span>Arus (A)</span><input id="mainpower_i_r" type="number" step="0.01" placeholder="Arus R"><span class="phasa3"><input id="mainpower_i_s" type="number" step="0.01" placeholder="Arus S"></span><span class="phasa3"><input id="mainpower_i_t" type="number" step="0.01" placeholder="Arus T"></span></div>
+<div class="trow"><span>G - N (V)</span><input id="mainpower_gn" type="number" step="0.01" placeholder="G-N"><span class="mini">Ground ke Netral</span><span></span></div></div>
+
+<label>ACPDB &mdash; Tegangan (V)</label>
+<div class="tablebox"><div class="thead"><span></span><span>R</span><span>S</span><span>T</span></div>
+<div class="trow"><span>Phase ke N</span><input id="acpdb_v_rn" type="number" step="0.01" placeholder="R-N"><span class="phasa3"><input id="acpdb_v_sn" type="number" step="0.01" placeholder="S-N"></span><span class="phasa3"><input id="acpdb_v_tn" type="number" step="0.01" placeholder="T-N"></span></div>
+<div class="trow phasa3wrap"><span>Antar Phasa</span><input id="acpdb_v_rs" type="number" step="0.01" placeholder="R-S"><input id="acpdb_v_st" type="number" step="0.01" placeholder="S-T"><input id="acpdb_v_rt" type="number" step="0.01" placeholder="R-T"></div>
+<div class="trow"><span>Arus (A)</span><input id="acpdb_i_r" type="number" step="0.01" placeholder="Arus R"><span class="phasa3"><input id="acpdb_i_s" type="number" step="0.01" placeholder="Arus S"></span><span class="phasa3"><input id="acpdb_i_t" type="number" step="0.01" placeholder="Arus T"></span></div>
+<div class="trow"><span>G - N (V)</span><input id="acpdb_gn" type="number" step="0.01" placeholder="G-N"><span class="mini">Ground ke Netral</span><span></span></div></div>
 </div>
+</div>
+
+<!-- LANGKAH 4 -->
+<div class="card">
+<div class="card-head" onclick="toggleCard(this)"><div class="num">4</div><div><h2>Genset</h2><p>Isi hanya jika ada genset di site.</p></div><div class="chev">&#9662;</div></div>
+<div class="card-body">
+<div class="g2"><div><label>Ada Genset?</label><select id="genset_ada"><option value="Tidak">Tidak</option><option value="Ya">Ya</option></select></div><div><label>Jumlah Genset</label><select id="genset_jumlah"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div></div>
 <div id="gensetWrap"></div>
 </div>
+</div>
 
+<!-- LANGKAH 5 -->
 <div class="card">
-<h2>6. SPS (Solar)</h2>
-<div class="grid3">
-<div><label>Daya per Panel (Wp)</label><input id="sps_daya_panel" type="number"></div>
-<div><label>Jumlah Panel</label><input id="sps_jumlah_panel" type="number"></div>
-<div><label>Owner SPS</label><input id="sps_owner" placeholder="Telkomsel / TP"></div>
-</div>
-<div class="grid3">
-<div><label>Panel Bagus</label><input id="sps_panel_bagus" type="number"></div>
-<div><label>Panel Rusak</label><input id="sps_panel_rusak" type="number"></div>
-<div><label>Konektor Karatan?</label><select id="sps_konektor_karatan"><option value="">-</option><option>Tidak</option><option>Ya</option></select></div>
-</div>
-<div class="grid2">
-<div><label>Tegangan Output SPS (V)</label><input id="sps_tegangan_output" type="number" step="0.01"></div>
-<div><label>G - N SPS (V)</label><input id="sps_gn" type="number" step="0.01"></div>
+<div class="card-head" onclick="toggleCard(this)"><div class="num">5</div><div><h2>SPS / Solar</h2><p>Panel surya, kondisi panel, dan output.</p></div><div class="chev">&#9662;</div></div>
+<div class="card-body">
+<div class="g3"><div><label>Daya per Panel (Wp)</label><input id="sps_daya_panel" type="number"></div><div><label>Jumlah Panel</label><input id="sps_jumlah_panel" type="number"></div><div><label>Owner SPS</label><input id="sps_owner" placeholder="Telkomsel / TP"></div></div>
+<div class="g3"><div><label>Panel Bagus</label><input id="sps_panel_bagus" type="number"></div><div><label>Panel Rusak</label><input id="sps_panel_rusak" type="number"></div><div><label>Konektor Karatan?</label><select id="sps_konektor_karatan"><option value="">-</option><option>Tidak</option><option>Ya</option></select></div></div>
+<div class="g2"><div><label>Tegangan Output (V)</label><input id="sps_tegangan_output" type="number" step="0.01"></div><div><label>G - N (V)</label><input id="sps_gn" type="number" step="0.01"></div></div>
 </div>
 </div>
 
+<!-- LANGKAH 6 -->
 <div class="card">
-<h2>7. Alarm Enval Valid (centang yang Valid)</h2>
-<div id="alarmWrap">
+<div class="card-head" onclick="toggleCard(this)"><div class="num">6</div><div><h2>Alarm Enval</h2><p>Centang yang statusnya Valid saja.</p></div><div class="chev">&#9662;</div></div>
+<div class="card-body">
 <label class="chip"><input type="checkbox" id="alarm_main_fail"> Main Fail</label>
 <label class="chip"><input type="checkbox" id="alarm_recti_fail"> Recti Fail</label>
 <label class="chip"><input type="checkbox" id="alarm_low_batt"> Low Batt</label>
@@ -202,57 +217,44 @@ function doGet(){ return ContentService.createTextOutput('INDEPROW OK'); }</pre>
 </div>
 </div>
 
+<!-- LANGKAH 7 -->
 <div class="card">
-<h2>8. Catatan, Root Cause, Action Plan &amp; Foto</h2>
+<div class="card-head" onclick="toggleCard(this)"><div class="num">7</div><div><h2>Catatan</h2><p>Temuan dan rencana tindak lanjut.</p></div><div class="chev">&#9662;</div></div>
+<div class="card-body">
 <label>Catatan</label><textarea id="catatan" placeholder="Temuan di lapangan..."></textarea>
-<label>Root Cause</label><textarea id="root_cause" placeholder="Penyebab utama..."></textarea>
+
 <label>Action Plan</label><textarea id="action_plan" placeholder="Tindak lanjut..."></textarea>
-<label>Foto Dokumentasi (link Google Drive / Photos)</label><input id="foto_link" placeholder="https://...">
-<label>Atau pilih foto (preview saja, link tetap dipakai untuk Sheet)</label><input type="file" id="foto_file" accept="image/*">
-<div id="fotoPreview" style="margin-top:8px"></div>
+
+</div>
 </div>
 </form>
 
 <div class="card">
-<h2>History Lokal (tersimpan di HP ini)</h2>
-<p class="muted">Jika belum ada URL Apps Script, data tetap aman di sini. Bisa diexport CSV atau disalin baris per baris.</p>
-<div class="row">
-<input id="searchHist" placeholder="Cari Site ID / PIC..." style="flex:1;min-width:180px" oninput="renderHistory()">
-<button class="btn-white small" onclick="exportCSV()">Export CSV</button>
-<button class="btn-white small" onclick="copyLastRow()">Salin Baris Terakhir</button>
-<button class="btn-white small" onclick="clearHistory()">Hapus Semua Lokal</button>
-</div>
+<div class="card-head"><div class="num" style="background:#059669">H</div><div><h2>History Lokal</h2><p>Tersimpan di HP ini. Bisa export CSV atau salin baris.</p></div></div>
+<div class="card-body">
+<div class="row"><input id="searchHist" placeholder="Cari Site ID / PIC..." style="flex:1;min-width:180px" oninput="renderHistory()"><button class="btn-white small" onclick="exportCSV()">Export CSV</button><button class="btn-white small" onclick="copyLastRow()">Salin Baris Terakhir</button><button class="btn-white small" onclick="clearHistory()">Hapus Lokal</button></div>
 <div id="historyList"></div>
 </div>
-
-<div class="card">
-<h2>DATASITE Sorong (bisa diedit)</h2>
-<p class="muted">Format CSV per baris: SiteID,SiteName,Cluster,Kabupaten,OBA,SiteClass,Lat,Lng<br>Contoh di bawah ini contoh saja, silakan ganti dengan data Sorong yang benar di DATASITE.</p>
-<textarea id="datasiteText" rows="6"></textarea>
-<div class="row" style="margin-top:8px"><button class="btn-dark small" onclick="saveDatasite()">Simpan DATASITE</button><button class="btn-white small" onclick="resetDatasite()">Kembali ke Contoh</button></div>
 </div>
 
-<div class="card">
-<h2>Cara Upload ke GitHub</h2>
-<ol class="muted" style="font-size:13px;line-height:1.7">
-<li>Download file ini, namanya tetap <b>index.html</b> atau <b>indeprow-audit-power.html</b>.</li>
-<li>Di GitHub, buat repo baru, Upload files, upload file ini.</li>
-<li>Settings &gt; Pages &gt; Branch: main, Folder: / (root), Save. Link jadi https://username.github.io/nama-repo/</li>
-<li>Buka link itu di HP, isi form, simpan. Untuk kirim ke Sheet, isi dulu URL Apps Script di atas.</li>
-</ol>
-</div>
 
 </div>
 
 <div class="sticky"><div class="sticky-inner">
 <button class="btn-white" onclick="saveLocal()">Simpan Lokal</button>
-<button class="btn-green" onclick="sendToSheet()">Kirim ke Sheet</button>
-<button class="btn-amber" onclick="copyLastRow()">Salin Baris Sheet</button>
-<button class="btn-red" onclick="resetForm()">Reset Form</button>
+<button class="btn-green" onclick="sendToSheet()">Simpan ke Database</button>
+<button class="btn-amber" onclick="copyLastRow()">Salin Baris</button>
 </div></div>
 
 <script>
-var LS='indeprow_audits_v1', DS='indeprow_datasite_v1', CFG='indeprow_config_v1';
+// ============================================================
+// INDEPROW - SETTING OTOMATIS (ADMIN SAJA, TIDAK TERLIHAT PENGGUNA)
+// Cara admin: isi URL Deploy Apps Script POWERDATA di bawah ini sekali saja,
+// lalu upload file ini ke GitHub. Pengguna tidak perlu isi URL lagi.
+// Contoh: var AUTO_APPS_URL = 'https://script.google.com/macros/s/XXXX/exec';
+var AUTO_APPS_URL = '';
+// ============================================================
+var LS='indeprow_audits_v1', DS='indeprow_datasite_v1', CFG='indeprow_config_v1', DRAFT='indeprow_draft_v1';
 var defaultSites=[
 {id:'SRG001',name:'Sorong Kota',cluster:'Sorong Kota',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.876',lng:'131.260'},
 {id:'SRG002',name:'Malanu',cluster:'Sorong Timur',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.879',lng:'131.303'},
@@ -262,40 +264,144 @@ var defaultSites=[
 {id:'SRG006',name:'Aimas',cluster:'Aimas',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.950',lng:'131.390'}
 ];
 function loadSites(){ try{var s=JSON.parse(localStorage.getItem(DS)); if(s&&s.length) return s;}catch(e){} return defaultSites; }
-function saveSites(arr){ localStorage.setItem(DS, JSON.stringify(arr)); renderDatasite(); renderDatalist(); }
+function saveSites(a){ localStorage.setItem(DS, JSON.stringify(a)); renderDatasite(); renderDatalist(); }
 function renderDatalist(){ var dl=document.getElementById('siteList'); dl.innerHTML=''; loadSites().forEach(function(s){ var o=document.createElement('option'); o.value=s.id; o.label=s.name+' - '+s.cluster; dl.appendChild(o); }); }
-function renderDatasite(){ var t=document.getElementById('datasiteText'); t.value=loadSites().map(function(s){ return [s.id,s.name,s.cluster,s.kab,s.oba,s.cls,s.lat,s.lng].join(','); }).join('\n'); }
-function saveDatasite(){ var lines=document.getElementById('datasiteText').value.trim().split('\n'); var arr=[]; lines.forEach(function(l){ var p=l.split(',').map(function(x){return x.trim()}); if(p[0]) arr.push({id:p[0],name:p[1]||'',cluster:p[2]||'',kab:p[3]||'',oba:p[4]||'',cls:p[5]||'',lat:p[6]||'',lng:p[7]||''}); }); saveSites(arr); alert('DATASITE tersimpan: '+arr.length+' site'); }
+function renderDatasite(){ document.getElementById('datasiteText').value=loadSites().map(function(s){ return [s.id,s.name,s.cluster,s.kab,s.oba,s.cls,s.lat,s.lng].join(','); }).join('\n'); }
+function saveDatasite(){ var arr=[]; document.getElementById('datasiteText').value.trim().split('\n').forEach(function(l){ var p=l.split(',').map(function(x){return x.trim()}); if(p[0]) arr.push({id:p[0],name:p[1]||'',cluster:p[2]||'',kab:p[3]||'',oba:p[4]||'',cls:p[5]||'',lat:p[6]||'',lng:p[7]||''}); }); saveSites(arr); alert('DATASITE tersimpan: '+arr.length+' site'); }
 function resetDatasite(){ saveSites(defaultSites); }
 function nowStr(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0'); }
-function init(){ document.getElementById('timestamp').value=nowStr(); document.getElementById('appsUrl').value=localStorage.getItem(CFG)||''; updateConn(); renderDatalist(); renderDatasite(); renderRectifier(); renderGenset(); updatePhasa(); renderHistory(); }
-function updateConn(){ var u=localStorage.getItem(CFG); document.getElementById('connStatus').textContent=u?'Tersambung: '+u.slice(0,42)+'...':'Belum dikonfigurasi'; document.getElementById('connStatus').className='pill '+(u?'pill-ok':'pill-wait'); }
+function toggleCard(el){ var body=el.parentElement.querySelector('.card-body'); if(!body) return; var open=body.style.display!=='none'; body.style.display=open?'none':'block'; el.querySelector('.chev').textContent=open?'\u25B6':'\u25BC'; }
+function updateProgress(){ var req=['pic','site_id']; var filled=req.filter(function(id){ return document.getElementById(id).value.trim()!==''; }).length; var pct=Math.round((filled/req.length)*100); document.getElementById('bar').style.width=pct+'%'; }
+function init(){ document.getElementById('timestamp').value=nowStr(); document.getElementById('appsUrl').value=localStorage.getItem(CFG)||''; updateConn(); renderDatalist(); renderDatasite(); renderRectifier(); renderGenset(); updatePhasa(); renderHistory(); try{ var draft=JSON.parse(localStorage.getItem(DRAFT)); if(draft){ Object.keys(draft).forEach(function(k){ var el=document.getElementById(k); if(el && (el.tagName==='INPUT'||el.tagName==='SELECT'||el.tagName==='TEXTAREA')){ if(el.type==='checkbox') el.checked=draft[k]==='VALID'; else el.value=draft[k]; } }); document.getElementById('draftInfo').textContent='Draft: dipulihkan'; if(draft.site_id) fillFromSite(draft.site_id); for(var ri=1;ri<=3;ri++){ if(draft['rectifier_'+ri+'_baterai_ok']) setBattValue(ri,'ok', draft['rectifier_'+ri+'_baterai_ok']); if(draft['rectifier_'+ri+'_baterai_nok']) setBattValue(ri,'nok', draft['rectifier_'+ri+'_baterai_nok']); } } }catch(e){} setInterval(autoDraft, 30000); document.getElementById('auditForm').addEventListener('input',function(){ updateProgress(); }); updateProgress(); }
+document.addEventListener('input', function(e){
+  if(e.target.classList && (e.target.classList.contains('only-number') || e.target.classList.contains('batt-jumlah'))){
+    var v = e.target.value.replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1');
+    if(e.target.value !== v) e.target.value = v;
+  }
+  if(e.target.classList && e.target.classList.contains('only-number-semicolon')){
+    var v2 = e.target.value.replace(/[^0-9;]/g,'');
+    if(e.target.value !== v2) e.target.value = v2;
+  }
+});
+document.addEventListener('paste', function(e){
+  var t = e.target;
+  if(t.classList && (t.classList.contains('only-number') || t.classList.contains('batt-jumlah'))){
+    var text = (e.clipboardData||window.clipboardData).getData('text');
+    if(/[^0-9.]/.test(text)){ e.preventDefault(); t.value = text.replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1'); }
+  }
+  if(t.classList && t.classList.contains('only-number-semicolon')){
+    var text2 = (e.clipboardData||window.clipboardData).getData('text');
+    if(/[^0-9;]/.test(text2)){ e.preventDefault(); t.value = text2.replace(/[^0-9;]/g,''); }
+  }
+});
+function autoDraft(){ var d=collect(); localStorage.setItem(DRAFT, JSON.stringify(d)); document.getElementById('draftInfo').textContent='Draft: tersimpan '+nowStr().slice(11,19); }
+function updateConn(){ var u=(typeof AUTO_APPS_URL!=='undefined' && AUTO_APPS_URL)?AUTO_APPS_URL:localStorage.getItem(CFG); document.getElementById('connStatus').textContent=u?'Sheet: Tersambung Otomatis':'Sheet: Belum tersambung'; }
 function saveConfig(){ var u=document.getElementById('appsUrl').value.trim(); localStorage.setItem(CFG,u); updateConn(); alert('URL Apps Script tersimpan'); }
-async function testConfig(){ var u=localStorage.getItem(CFG); if(!u){ alert('Isi dulu URL Apps Script'); return; } try{ var r=await fetch(u); var t=await r.text(); alert('Tes OK: '+t.slice(0,80)); }catch(e){ alert('Tes gagal, cek URL / Deploy Anyone. Pesan: '+e.message); } }
+async function testConfig(){ var u=(typeof AUTO_APPS_URL!=='undefined' && AUTO_APPS_URL)?AUTO_APPS_URL:localStorage.getItem(CFG); if(!u){ alert('URL Apps Script belum diatur Admin'); return; } try{ var r=await fetch(u); var t=await r.text(); alert('Tes OK: '+t.slice(0,80)); }catch(e){ alert('Tes gagal, cek Deploy Anyone. '+e.message); } }
 document.getElementById('pic').addEventListener('change',function(){ document.getElementById('input_by').value=this.value; });
-document.getElementById('site_id').addEventListener('change',function(){ var s=loadSites().find(function(x){return x.id.toLowerCase()===this.value.trim().toLowerCase()}.bind(this)); if(s){ document.getElementById('site_name').value=s.name; document.getElementById('cluster').value=s.cluster; document.getElementById('kabupaten').value=s.kab; document.getElementById('oba').value=s.oba; document.getElementById('site_class').value=s.cls; if(s.lat) document.getElementById('latitude').value=s.lat; if(s.lng) document.getElementById('longitude').value=s.lng; } });
+function lockAutoFields(lock){ ['site_name','cluster','kabupaten','oba','site_class','latitude','longitude'].forEach(function(id){ var el=document.getElementById(id); if(el) el.readOnly = lock && !document.getElementById('manualEdit').checked; }); }
+function fillFromSite(siteId){
+  var v=(siteId||'').trim().toLowerCase();
+  var status=document.getElementById('siteStatus');
+  if(!v){ if(status) status.innerHTML='Ketik Site ID, field di bawah akan terisi sendiri dari DATASITE.'; lockAutoFields(false); return null; }
+  var s=loadSites().find(function(x){return x.id.toLowerCase()===v});
+  if(s){
+    document.getElementById('site_name').value=s.name||'';
+    document.getElementById('cluster').value=s.cluster||'';
+    document.getElementById('kabupaten').value=s.kab||'';
+    document.getElementById('oba').value=s.oba||'';
+    document.getElementById('site_class').value=s.cls||'';
+    document.getElementById('latitude').value=s.lat||'';
+    document.getElementById('longitude').value=s.lng||'';
+    lockAutoFields(true);
+    if(status) status.innerHTML='<span class="site-ok">Ditemukan: '+s.id+' - '+s.name+' | Longlat dari DATASITE: '+s.lat+', '+s.lng+'</span>';
+    return s;
+  } else {
+    if(status) status.innerHTML='<span class="site-no">Site '+siteId+' tidak ada di DATASITE. Field di bawah bisa diisi manual.</span>';
+    lockAutoFields(false); return null;
+  }
+}
+function handleSiteInput(){ fillFromSite(document.getElementById('site_id').value); updateProgress(); }
+document.getElementById('site_id').addEventListener('input', handleSiteInput);
+document.getElementById('site_id').addEventListener('change', handleSiteInput);
+document.getElementById('site_id').addEventListener('blur', handleSiteInput);
+document.getElementById('manualEdit').addEventListener('change',function(){ lockAutoFields(!this.checked); if(this.checked){ document.getElementById('siteStatus').innerHTML='Mode edit manual aktif.'; } else { fillFromSite(document.getElementById('site_id').value); } });
 document.getElementById('rectifier_jumlah').addEventListener('change',renderRectifier);
 document.getElementById('genset_jumlah').addEventListener('change',renderGenset);
 document.getElementById('genset_ada').addEventListener('change',function(){ if(this.value==='Ya' && document.getElementById('genset_jumlah').value==='0'){ document.getElementById('genset_jumlah').value='1'; renderGenset(); } if(this.value==='Tidak'){ document.getElementById('genset_jumlah').value='0'; renderGenset(); } });
 document.getElementById('mainpower_phasa').addEventListener('change',updatePhasa);
 function updatePhasa(){ var is1=document.getElementById('mainpower_phasa').value==='1'; document.querySelectorAll('.phasa3').forEach(function(el){ el.style.display=is1?'none':''; }); document.querySelectorAll('.phasa3wrap').forEach(function(el){ el.style.display=is1?'none':''; }); }
-function renderRectifier(){ var n=parseInt(document.getElementById('rectifier_jumlah').value||'1'); var w=document.getElementById('rectifierWrap'); w.innerHTML=''; for(var i=1;i<=n;i++){ var d=document.createElement('div'); d.style.cssText='border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-top:8px'; d.innerHTML='<b>Rectifier '+i+'</b><div class="grid2"><div><label>Jenis Baterai</label><select id="rectifier_'+i+'_baterai"><option>OK</option><option>NOK</option></select></div><div><label>Battery Group Config</label><input id="rectifier_'+i+'_group" placeholder="Contoh: 2x48V"></div></div><div class="grid2"><div><label>Tegangan (V)</label><input id="rectifier_'+i+'_tegangan" type="number" step="0.01"></div><div><label>Arus (A)</label><input id="rectifier_'+i+'_arus" type="number" step="0.01"></div></div>'; w.appendChild(d); } }
-function renderGenset(){ var n=parseInt(document.getElementById('genset_jumlah').value||'0'); var w=document.getElementById('gensetWrap'); w.innerHTML=''; if(n===0){ w.innerHTML='<p class="muted">Tidak ada genset.</p>'; return; } for(var i=1;i<=n;i++){ var d=document.createElement('div'); d.style.cssText='border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-top:8px'; d.innerHTML='<b>Genset '+i+'</b><div class="grid3"><div><label>Jenis</label><input id="genset_'+i+'_jenis" placeholder="Telkomsel / TP"></div><div><label>Kapasitas (kVA)</label><input id="genset_'+i+'_kva" type="number"></div><div><label>Kondisi</label><select id="genset_'+i+'_kondisi"><option>Baik</option><option>Rusak</option><option>Standby</option></select></div></div><div class="grid3"><div><label>Tegangan Phase-N (V)</label><input id="genset_'+i+'_v_phn" type="number" step="0.01"></div><div><label>Tegangan Phase-Phase (V)</label><input id="genset_'+i+'_v_phph" type="number" step="0.01"></div><div><label>G-N ATS (V)</label><input id="genset_'+i+'_gn_ats" type="number" step="0.01"></div></div><div class="grid2"><div><label>Running Mode</label><select id="genset_'+i+'_running"><option>Auto</option><option>Manual</option><option>Off</option></select></div><div><label>Kerusakan / ATS</label><input id="genset_'+i+'_kerusakan" placeholder="Jika ada..."></div></div>'; w.appendChild(d); } }
-function getGPS(){ var el=document.getElementById('gpsInfo'); if(!navigator.geolocation){ el.textContent='GPS tidak didukung'; return; } el.textContent='Mengambil GPS...'; navigator.geolocation.getCurrentPosition(function(p){ document.getElementById('latitude').value=p.coords.latitude.toFixed(6); document.getElementById('longitude').value=p.coords.longitude.toFixed(6); el.textContent='GPS OK: '+p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5); },function(){ el.textContent='Gagal ambil GPS, isi manual.'; }); }
-document.getElementById('foto_file').addEventListener('change',function(){ var f=this.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(e){ document.getElementById('fotoPreview').innerHTML='<img src="'+e.target.result+'" style="max-width:100%;border-radius:10px"><p class="muted">Preview saja. Untuk Sheet, tetap isi Foto Link di atas.</p>'; }; r.readAsDataURL(f); });
-function collect(){ var o={}; o.timestamp=document.getElementById('timestamp').value||nowStr(); o.pic=document.getElementById('pic').value; o.input_by=document.getElementById('input_by').value; o.site_id=document.getElementById('site_id').value.trim(); o.site_name=document.getElementById('site_name').value; o.cluster=document.getElementById('cluster').value; o.kabupaten=document.getElementById('kabupaten').value; o.oba=document.getElementById('oba').value; o.site_class=document.getElementById('site_class').value; o.latitude=document.getElementById('latitude').value; o.longitude=document.getElementById('longitude').value; o.rectifier_jumlah=document.getElementById('rectifier_jumlah').value; for(var i=1;i<=3;i++){ o['rectifier_'+i+'_baterai']=document.getElementById('rectifier_'+i+'_baterai')?document.getElementById('rectifier_'+i+'_baterai').value:''; o['rectifier_'+i+'_group']=document.getElementById('rectifier_'+i+'_group')?document.getElementById('rectifier_'+i+'_group').value:''; o['rectifier_'+i+'_tegangan']=document.getElementById('rectifier_'+i+'_tegangan')?document.getElementById('rectifier_'+i+'_tegangan').value:''; o['rectifier_'+i+'_arus']=document.getElementById('rectifier_'+i+'_arus')?document.getElementById('rectifier_'+i+'_arus').value:''; } ['mainpower_jenis','mainpower_daya','mainpower_phasa','mainpower_v_rn','mainpower_v_sn','mainpower_v_tn','mainpower_v_rs','mainpower_v_st','mainpower_v_rt','mainpower_i_r','mainpower_i_s','mainpower_i_t','mainpower_gn','acpdb_v_rn','acpdb_v_sn','acpdb_v_tn','acpdb_v_rs','acpdb_v_st','acpdb_v_rt','acpdb_i_r','acpdb_i_s','acpdb_i_t','acpdb_gn'].forEach(function(id){ o[id]=document.getElementById(id).value; }); o.genset_ada=document.getElementById('genset_ada').value; o.genset_jumlah=document.getElementById('genset_jumlah').value; for(var j=1;j<=3;j++){ ['jenis','kva','kondisi','v_phn','v_phph','gn_ats','running','kerusakan'].forEach(function(k){ var el=document.getElementById('genset_'+j+'_'+k); o['genset_'+j+'_'+k]=el?el.value:''; }); } ['sps_daya_panel','sps_jumlah_panel','sps_panel_bagus','sps_panel_rusak','sps_konektor_karatan','sps_tegangan_output','sps_gn','sps_owner'].forEach(function(id){ o[id]=document.getElementById(id).value; }); ['alarm_main_fail','alarm_recti_fail','alarm_low_batt','alarm_high_temp','alarm_batt_stolen','alarm_door_recti','alarm_door_bts','alarm_genset_running'].forEach(function(id){ o[id]=document.getElementById(id).checked?'VALID':'-'; }); ['catatan','root_cause','action_plan','foto_link'].forEach(function(id){ o[id]=document.getElementById(id).value; }); return o; }
+var BATT_TYPES = ['FB100C1','FB100C2','FB100B3','R321','CDC','Floating','Others'];
+function battTipeOptions(selected){ var s=''; BATT_TYPES.forEach(function(t){ s+='<option value="'+t+'"'+(t===selected?' selected':'')+'>'+t+'</option>'; }); return s; }
+function onTipeChange(sel){ var row=sel.closest('.batt-row'); var custom=row.querySelector('.batt-custom'); if(sel.value==='Others'){ custom.style.display='block'; custom.focus(); } else { custom.style.display='none'; custom.value=''; } }
+function getTipeFromRow(row){ var sel=row.querySelector('.batt-tipe'); var custom=row.querySelector('.batt-custom'); if(sel.value==='Others' && custom.value.trim()){ return 'Others - '+custom.value.trim(); } return sel.value; }
+function batteryRowHTML(ri, cat, tipe, jumlah){
+  var isCustom = tipe && BATT_TYPES.indexOf(tipe)===-1;
+  var selVal = isCustom ? 'Others' : (tipe||'');
+  var customVal = isCustom ? tipe : '';
+  if(tipe && tipe.indexOf('Others - ')===0){ selVal='Others'; customVal=tipe.replace('Others - ',''); }
+  return '<div class="batt-row" data-ri="'+ri+'" data-cat="'+cat+'" style="display:flex;gap:8px;margin-top:8px;align-items:flex-start;flex-wrap:wrap">'
+    + '<div style="flex:2;min-width:160px"><select class="batt-tipe" onchange="onTipeChange(this)" style="width:100%"><option value="">Pilih Tipe</option>' + battTipeOptions(selVal) + '</select>'
+    + '<input class="batt-custom" placeholder="Tipe lain, isi manual" value="'+customVal+'" style="margin-top:6px;display:'+(selVal==='Others'?'block':'none')+'">'
+    + '</div>'
+    + '<input class="batt-jumlah only-number" type="text" inputmode="decimal" placeholder="Jumlah" value="'+(jumlah||'')+'" oninput="this.value=this.value.replace(/[^0-9.]/g,\'\').replace(/(\\..*)\\./g,\'$1\')" style="flex:1;min-width:80px">'
+    + '<button type="button" class="btn-white small" onclick="removeBattRow(this)" style="padding:8px 10px">x</button></div>';
+}
+function addBattRow(ri, cat){
+  var wrap=document.getElementById('batt-'+cat+'-'+ri); if(!wrap) return;
+  var c=wrap.querySelectorAll('.batt-row').length;
+  if(c>=4){ alert('Maksimum 4 tipe untuk '+(cat==='ok'?'Baterai OK':'Baterai NOK')+' Rectifier '+ri); return; }
+  var div=document.createElement('div'); div.innerHTML=batteryRowHTML(ri,cat,'',''); wrap.appendChild(div.firstChild); updateBattAddBtn(ri,cat);
+}
+function removeBattRow(btn){
+  var row=btn.closest('.batt-row'); var ri=row.getAttribute('data-ri'); var cat=row.getAttribute('data-cat');
+  var wrap=document.getElementById('batt-'+cat+'-'+ri);
+  if(wrap.querySelectorAll('.batt-row').length<=1){ row.querySelector('.batt-tipe').value=''; var cu=row.querySelector('.batt-custom'); if(cu){cu.value=''; cu.style.display='none';} row.querySelector('.batt-jumlah').value=''; return; }
+  row.remove(); updateBattAddBtn(ri,cat);
+}
+function updateBattAddBtn(ri, cat){
+  var btn=document.getElementById('batt-add-'+cat+'-'+ri); if(!btn) return;
+  var wrap=document.getElementById('batt-'+cat+'-'+ri); var c=wrap?wrap.querySelectorAll('.batt-row').length:0;
+  btn.style.display=c>=4?'none':''; btn.textContent='+ Tambah Tipe ('+c+'/4)';
+}
+function getBattValue(ri, cat){
+  var wrap=document.getElementById('batt-'+cat+'-'+ri); if(!wrap) return '';
+  var parts=[]; wrap.querySelectorAll('.batt-row').forEach(function(r){ var t=getTipeFromRow(r); var j=r.querySelector('.batt-jumlah').value.trim(); if(t||j) parts.push((t||'-')+':'+(j||'0')); }); return parts.join('; ');
+}
+function setBattValue(ri, cat, str){
+  var wrap=document.getElementById('batt-'+cat+'-'+ri); if(!wrap||!str) return;
+  wrap.innerHTML=''; var items=str.split(';').map(function(s){return s.trim()}).filter(function(s){return s}); if(items.length===0) items=[''];
+  items.slice(0,4).forEach(function(it){ var idx=it.lastIndexOf(':'); var tipe=idx>-1?it.slice(0,idx).trim():it; var jumlah=idx>-1?it.slice(idx+1).trim():''; if(tipe==='-') tipe=''; var div=document.createElement('div'); div.innerHTML=batteryRowHTML(ri,cat,tipe,jumlah); wrap.appendChild(div.firstChild); }); updateBattAddBtn(ri,cat);
+}
+function renderRectifier(){
+  var n=parseInt(document.getElementById('rectifier_jumlah').value||'1'); var w=document.getElementById('rectifierWrap'); w.innerHTML='';
+  for(var i=1;i<=n;i++){
+    var d=document.createElement('div'); d.className='subcard';
+    d.innerHTML='<b>Rectifier '+i+'</b>'
+      + '<div style="margin-top:12px;border:1px solid #bbf7d0;border-radius:10px;padding:10px;background:#f0fdf4"><b style="color:#166534">1. Baterai OK</b><div class="mini">Pilih Tipe: FB100C1, FB100C2, FB100B3, R321, CDC, Floating, Others + Jumlah, bisa tambah sampai 4 tipe.</div><div style="display:flex;gap:8px;margin-top:6px"><span class="mini" style="flex:2;font-weight:700">Tipe</span><span class="mini" style="flex:1;font-weight:700">Jumlah</span><span style="width:38px"></span></div><div id="batt-ok-'+i+'">'+batteryRowHTML(i,'ok','','')+'</div><button type="button" class="btn-white small" id="batt-add-ok-'+i+'" onclick="addBattRow('+i+',\'ok\')" style="margin-top:8px">+ Tambah Tipe (1/4)</button></div>'
+      + '<div style="margin-top:10px;border:1px solid #fecaca;border-radius:10px;padding:10px;background:#fef2f2"><b style="color:#991b1b">2. Baterai NOK</b><div class="mini">Isian sama seperti OK, untuk baterai rusak. Tipe: FB100C1, FB100C2, FB100B3, R321, CDC, Floating, Others.</div><div style="display:flex;gap:8px;margin-top:6px"><span class="mini" style="flex:2;font-weight:700">Tipe</span><span class="mini" style="flex:1;font-weight:700">Jumlah</span><span style="width:38px"></span></div><div id="batt-nok-'+i+'">'+batteryRowHTML(i,'nok','','')+'</div><button type="button" class="btn-white small" id="batt-add-nok-'+i+'" onclick="addBattRow('+i+',\'nok\')" style="margin-top:8px">+ Tambah Tipe (1/4)</button></div>'
+      + '<div class="g2" style="margin-top:10px"><div><label>Tegangan (V)</label><input id="rectifier_'+i+'_tegangan" type="text" inputmode="decimal" class="only-number" placeholder="Angka saja" oninput="this.value=this.value.replace(/[^0-9.]/g,\'\').replace(/(\\..*)\\./g,\'$1\')"></div><div><label>Arus (A)</label><input id="rectifier_'+i+'_arus" type="text" inputmode="decimal" class="only-number" placeholder="Angka saja" oninput="this.value=this.value.replace(/[^0-9.]/g,\'\').replace(/(\\..*)\\./g,\'$1\')"></div></div>'
+      + '<div class="g2" style="margin-top:2px"><div><label>BCL</label><input id="rectifier_'+i+'_bcl" type="text" inputmode="decimal" class="only-number" placeholder="Angka saja, contoh: 10" oninput="this.value=this.value.replace(/[^0-9.]/g,\'\').replace(/(\\..*)\\./g,\'$1\')"></div><div><label>Baterai Config</label><input id="rectifier_'+i+'_baterai_config" type="text" inputmode="decimal" class="only-number-semicolon" placeholder="Contoh: 200;100;0;0" oninput="this.value=this.value.replace(/[^0-9;]/g,\'\')"></div></div>';
+    w.appendChild(d);
+  }
+}
+function renderGenset(){ var n=parseInt(document.getElementById('genset_jumlah').value||'0'); var w=document.getElementById('gensetWrap'); w.innerHTML=''; if(n===0){ w.innerHTML='<p class="mini">Tidak ada genset.</p>'; return; } for(var i=1;i<=n;i++){ var d=document.createElement('div'); d.className='subcard'; d.innerHTML='<b>Genset '+i+'</b><div class="g3"><div><label>Jenis</label><input id="genset_'+i+'_jenis" placeholder="Telkomsel / TP"></div><div><label>Kapasitas (kVA)</label><input id="genset_'+i+'_kva" type="number"></div><div><label>Kondisi</label><select id="genset_'+i+'_kondisi"><option>Baik</option><option>Rusak</option><option>Standby</option></select></div></div><div class="g3"><div><label>Teg. Phase-N (V)</label><input id="genset_'+i+'_v_phn" type="number" step="0.01"></div><div><label>Teg. Phase-Phase (V)</label><input id="genset_'+i+'_v_phph" type="number" step="0.01"></div><div><label>G-N ATS (V)</label><input id="genset_'+i+'_gn_ats" type="number" step="0.01"></div></div><div class="g2"><div><label>Running Mode</label><select id="genset_'+i+'_running"><option>Auto</option><option>Manual</option><option>Off</option></select></div><div><label>Kerusakan / ATS</label><input id="genset_'+i+'_kerusakan" placeholder="Jika ada..."></div></div>'; w.appendChild(d); } }
+function findNearestSite(lat,lng){ var best=null, bestD=999; loadSites().forEach(function(s){ if(!s.lat||!s.lng) return; var d=Math.sqrt(Math.pow(parseFloat(s.lat)-lat,2)+Math.pow(parseFloat(s.lng)-lng,2)); if(d<bestD){ bestD=d; best=s; } }); return {site:best, dist:bestD}; }
+function getGPS(){ var el=document.getElementById('gpsInfo'); if(!navigator.geolocation){ el.textContent='GPS tidak didukung'; return; } el.textContent='Mengambil GPS...'; navigator.geolocation.getCurrentPosition(function(p){ var lat=p.coords.latitude, lng=p.coords.longitude; var siteId=document.getElementById('site_id').value.trim(); if(siteId){ var s=loadSites().find(function(x){return x.id.toLowerCase()===siteId.toLowerCase()}); if(s){ document.getElementById('latitude').value=s.lat; document.getElementById('longitude').value=s.lng; el.textContent='GPS OK, Longlat tetap pakai DATASITE: '+s.lat+', '+s.lng+' (GPS HP: '+lat.toFixed(5)+', '+lng.toFixed(5)+')'; return; } } var near=findNearestSite(lat,lng); if(near.site && near.dist<0.05){ document.getElementById('site_id').value=near.site.id; fillFromSite(near.site.id); el.textContent='GPS OK. Site terdekat: '+near.site.id+' - '+near.site.name; } else { document.getElementById('latitude').value=lat.toFixed(6); document.getElementById('longitude').value=lng.toFixed(6); el.textContent='GPS OK: '+lat.toFixed(5)+', '+lng.toFixed(5); } },function(){ el.textContent='Gagal ambil GPS, isi manual.'; }); }
+
+document.querySelectorAll('.chip input').forEach(function(cb){ cb.addEventListener('change',function(){ cb.parentElement.classList.toggle('on',cb.checked); }); });
+function collect(){ var o={}; o.timestamp=document.getElementById('timestamp').value||nowStr(); o.pic=document.getElementById('pic').value; o.input_by=document.getElementById('input_by').value; o.site_id=document.getElementById('site_id').value.trim(); o.site_name=document.getElementById('site_name').value; o.cluster=document.getElementById('cluster').value; o.kabupaten=document.getElementById('kabupaten').value; o.oba=document.getElementById('oba').value; o.site_class=document.getElementById('site_class').value; o.latitude=document.getElementById('latitude').value; o.longitude=document.getElementById('longitude').value; o.rectifier_jumlah=document.getElementById('rectifier_jumlah').value; for(var i=1;i<=3;i++){ o['rectifier_'+i+'_baterai_ok']=getBattValue(i,'ok'); o['rectifier_'+i+'_baterai_nok']=getBattValue(i,'nok'); o['rectifier_'+i+'_tegangan']=document.getElementById('rectifier_'+i+'_tegangan')?document.getElementById('rectifier_'+i+'_tegangan').value:''; o['rectifier_'+i+'_arus']=document.getElementById('rectifier_'+i+'_arus')?document.getElementById('rectifier_'+i+'_arus').value:''; o['rectifier_'+i+'_bcl']=document.getElementById('rectifier_'+i+'_bcl')?document.getElementById('rectifier_'+i+'_bcl').value:''; o['rectifier_'+i+'_baterai_config']=document.getElementById('rectifier_'+i+'_baterai_config')?document.getElementById('rectifier_'+i+'_baterai_config').value:''; } ['mainpower_jenis','mainpower_daya','mainpower_phasa','mainpower_v_rn','mainpower_v_sn','mainpower_v_tn','mainpower_v_rs','mainpower_v_st','mainpower_v_rt','mainpower_i_r','mainpower_i_s','mainpower_i_t','mainpower_gn','acpdb_v_rn','acpdb_v_sn','acpdb_v_tn','acpdb_v_rs','acpdb_v_st','acpdb_v_rt','acpdb_i_r','acpdb_i_s','acpdb_i_t','acpdb_gn'].forEach(function(id){ o[id]=document.getElementById(id).value; }); o.genset_ada=document.getElementById('genset_ada').value; o.genset_jumlah=document.getElementById('genset_jumlah').value; for(var j=1;j<=3;j++){ ['jenis','kva','kondisi','v_phn','v_phph','gn_ats','running','kerusakan'].forEach(function(k){ var el=document.getElementById('genset_'+j+'_'+k); o['genset_'+j+'_'+k]=el?el.value:''; }); } ['sps_daya_panel','sps_jumlah_panel','sps_panel_bagus','sps_panel_rusak','sps_konektor_karatan','sps_tegangan_output','sps_gn','sps_owner'].forEach(function(id){ o[id]=document.getElementById(id).value; }); ['alarm_main_fail','alarm_recti_fail','alarm_low_batt','alarm_high_temp','alarm_batt_stolen','alarm_door_recti','alarm_door_bts','alarm_genset_running'].forEach(function(id){ o[id]=document.getElementById(id).checked?'VALID':'-'; }); ['catatan','action_plan'].forEach(function(id){ var el=document.getElementById(id); o[id]=el?el.value:''; }); return o; }
 function getHistory(){ try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return []} }
-function saveHistory(arr){ localStorage.setItem(LS, JSON.stringify(arr)); }
-function saveLocal(){ var d=collect(); if(!d.pic||!d.site_id){ alert('Isi dulu PIC dan Site ID'); return; } var h=getHistory(); h.unshift(d); saveHistory(h.slice(0,500)); renderHistory(); document.getElementById('timestamp').value=nowStr(); alert('Tersimpan lokal. Total: '+h.length); }
-async function sendToSheet(){ var d=collect(); if(!d.pic||!d.site_id){ alert('Isi dulu PIC dan Site ID'); return; } var url=localStorage.getItem(CFG); if(!url){ alert('Belum ada URL Apps Script. Data disimpan lokal dulu, lalu Salin Baris untuk tempel manual.'); saveLocal(); return; } try{ await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}); var h=getHistory(); h.unshift(d); saveHistory(h.slice(0,500)); renderHistory(); alert('Dikirim ke Sheet (no-cors, cek Sheet). Juga tersimpan lokal.'); }catch(e){ alert('Gagal kirim, data disimpan lokal. '+e.message); saveLocal(); } }
+function saveHistory(a){ localStorage.setItem(LS, JSON.stringify(a)); }
+function saveLocal(){ var d=collect(); if(!d.pic||!d.site_id){ alert('Isi dulu PIC dan Site ID'); return; } var h=getHistory(); h.unshift(d); saveHistory(h.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); document.getElementById('timestamp').value=nowStr(); alert('Tersimpan lokal. Total: '+h.length); }
+async function sendToSheet(){ var d=collect(); if(!d.pic||!d.site_id){ alert('Isi dulu PIC dan Site ID'); return; } var url=(typeof AUTO_APPS_URL!=='undefined' && AUTO_APPS_URL)?AUTO_APPS_URL:localStorage.getItem(CFG); if(!url){ alert('Koneksi Database belum diatur Admin. Data disimpan lokal dulu.'); saveLocal(); return; } try{ await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}); var h=getHistory(); h.unshift(d); saveHistory(h.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); alert('Disimpan ke Database. Cek Sheet. Juga tersimpan lokal.'); }catch(e){ alert('Gagal kirim, disimpan lokal. '+e.message); saveLocal(); } }
 function rowToLine(d){ var h=document.getElementById('headerRow').value.split('|'); return h.map(function(k){ var v=d[k]!==undefined?String(d[k]):''; return v.replace(/\\t/g,' ').replace(/\\n/g,' '); }).join('\\t'); }
-function copyLastRow(){ var h=getHistory(); var d=null; if(h.length) d=h[0]; else { d=collect(); if(!d.pic||!d.site_id){ alert('Isi dulu form'); return; } } navigator.clipboard.writeText(rowToLine(d)).then(function(){ alert('Baris tersalin. Tempel di Sheet baris baru (Paste).'); }); }
-function copyHeader(){ navigator.clipboard.writeText(document.getElementById('headerRow').value.replace(/\\|/g,'\\t')).then(function(){ alert('Header tersalin, tempel di Baris 1 Sheet'); }); }
+function copyLastRow(){ var h=getHistory(); var d=h.length?h[0]:collect(); if(!d.pic||!d.site_id){ alert('Isi dulu form'); return; } navigator.clipboard.writeText(rowToLine(d)).then(function(){ alert('Baris tersalin. Tempel di Sheet.'); }); }
+function copyHeader(){ navigator.clipboard.writeText(document.getElementById('headerRow').value.replace(/\\|/g,'\\t')).then(function(){ alert('Header tersalin'); }); }
 function copyAppsCode(){ navigator.clipboard.writeText(document.getElementById('appsCode').textContent).then(function(){ alert('Kode Apps Script tersalin'); }); }
-function renderHistory(){ var h=getHistory(); var q=(document.getElementById('searchHist').value||'').toLowerCase(); document.getElementById('statLocal').textContent='Lokal: '+h.length; document.getElementById('statLast').textContent=h.length?('Terakhir: '+h[0].timestamp+' - '+h[0].site_id):'Terakhir: -'; var list=document.getElementById('historyList'); list.innerHTML=''; h.filter(function(d){ return !q || (d.site_id+' '+d.pic+' '+d.site_name).toLowerCase().includes(q); }).slice(0,30).forEach(function(d){ var div=document.createElement('div'); div.className='history-item'; div.innerHTML='<b>'+d.site_id+'</b> - '+(d.site_name||'')+' <span class="badge">'+d.pic+'</span> <span class="muted">'+d.timestamp+'</span><br><span class="muted">Mainpower: '+(d.mainpower_jenis||'')+' | Genset: '+(d.genset_ada||'')+' | Alarm: '+(d.alarm_main_fail||'-')+'</span>'; list.appendChild(div); }); if(h.length===0) list.innerHTML='<p class="muted">Belum ada data lokal.</p>'; }
-function exportCSV(){ var h=getHistory(); if(!h.length){ alert('Belum ada data'); return; } var header=document.getElementById('headerRow').value.split('|'); var csv=header.join(',')+'\\n'+h.map(function(d){ return header.map(function(k){ var v=String(d[k]||'').replace(/"/g,'""'); return '"'+v+'"'; }).join(','); }).join('\\n'); var blob=new Blob([csv],{type:'text/csv'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='indeprow-audit-power.csv'; a.click(); }
+function renderHistory(){ var h=getHistory(); var q=(document.getElementById('searchHist').value||'').toLowerCase(); document.getElementById('statLocal').textContent='Lokal: '+h.length; document.getElementById('statLast').textContent=h.length?('Terakhir: '+h[0].timestamp+' - '+h[0].site_id):'Terakhir: -'; var list=document.getElementById('historyList'); list.innerHTML=''; h.filter(function(d){ return !q || (d.site_id+' '+d.pic+' '+d.site_name).toLowerCase().includes(q); }).slice(0,30).forEach(function(d){ var div=document.createElement('div'); div.className='hist'; div.innerHTML='<b>'+d.site_id+'</b> - '+(d.site_name||'')+' <span class="badge">'+d.pic+'</span> <span style="font-size:12px;color:#6b7280">'+d.timestamp+'</span><br><span style="font-size:12px;color:#6b7280">Mainpower: '+(d.mainpower_jenis||'')+' | Genset: '+(d.genset_ada||'')+'</span>'; list.appendChild(div); }); if(h.length===0) list.innerHTML='<p class="mini">Belum ada data lokal.</p>'; }
+function exportCSV(){ var h=getHistory(); if(!h.length){ alert('Belum ada data'); return; } var header=document.getElementById('headerRow').value.split('|'); var csv=header.join(',')+'\\n'+h.map(function(d){ return header.map(function(k){ return '"'+String(d[k]||'').replace(/"/g,'""')+'"'; }).join(','); }).join('\\n'); var blob=new Blob([csv],{type:'text/csv'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='indeprow-audit-power.csv'; a.click(); }
 function clearHistory(){ if(confirm('Hapus semua history lokal?')){ saveHistory([]); renderHistory(); } }
-function resetForm(){ if(!confirm('Reset form? Data yang belum disimpan akan hilang.')) return; document.getElementById('auditForm').reset(); document.getElementById('timestamp').value=nowStr(); renderRectifier(); renderGenset(); updatePhasa(); }
 init();
 </script>
 </body>
