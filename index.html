@@ -90,7 +90,7 @@ pre{background:#0f172a;color:#e5e7eb;padding:12px;border-radius:10px;overflow:au
 <input id="appsUrl" placeholder="https://script.google.com/macros/s/XXXX/exec">
 <div class="row" style="margin-top:8px"><button class="btn-dark small" onclick="saveConfig()">Simpan URL</button><button class="btn-white small" onclick="testConfig()">Tes Koneksi</button><button class="btn-white small" onclick="copyHeader()">Salin Header Sheet</button><button class="btn-white small" onclick="copyAppsCode()">Salin Kode Apps Script</button></div>
 <textarea id="headerRow" style="display:none" readonly style="margin-top:10px">timestamp|pic|input_by|site_id|site_name|cluster|kabupaten|oba|site_class|latitude|longitude|rectifier_jumlah|rectifier_1_baterai_ok|rectifier_1_baterai_nok|rectifier_1_tegangan|rectifier_1_arus|rectifier_1_bcl|rectifier_1_baterai_config|rectifier_2_baterai_ok|rectifier_2_baterai_nok|rectifier_2_tegangan|rectifier_2_arus|rectifier_2_bcl|rectifier_2_baterai_config|rectifier_3_baterai_ok|rectifier_3_baterai_nok|rectifier_3_tegangan|rectifier_3_arus|rectifier_3_bcl|rectifier_3_baterai_config|mainpower_jenis|mainpower_daya|mainpower_phasa|mainpower_v_rn|mainpower_v_sn|mainpower_v_tn|mainpower_v_rs|mainpower_v_st|mainpower_v_rt|mainpower_i_r|mainpower_i_s|mainpower_i_t|mainpower_gn|acpdb_v_rn|acpdb_v_sn|acpdb_v_tn|acpdb_v_rs|acpdb_v_st|acpdb_v_rt|acpdb_i_r|acpdb_i_s|acpdb_i_t|acpdb_gn|genset_ada|genset_jumlah|genset_1_jenis|genset_1_kva|genset_1_kondisi|genset_1_v_phn|genset_1_v_phph|genset_1_gn_ats|genset_1_running|genset_1_kerusakan|genset_2_jenis|genset_2_kva|genset_2_kondisi|genset_2_v_phn|genset_2_v_phph|genset_2_gn_ats|genset_2_running|genset_2_kerusakan|genset_3_jenis|genset_3_kva|genset_3_kondisi|genset_3_v_phn|genset_3_v_phph|genset_3_gn_ats|genset_3_running|genset_3_kerusakan|sps_daya_panel|sps_jumlah_panel|sps_panel_bagus|sps_panel_rusak|sps_konektor_karatan|sps_tegangan_output|sps_gn|sps_owner|alarm_main_fail|alarm_recti_fail|alarm_low_batt|alarm_high_temp|alarm_batt_stolen|alarm_door_recti|alarm_door_bts|alarm_genset_running|catatan|action_plan</textarea>
-<pre id="appsCode" style="display:none">// INDEPROW - Script Otomatis POWERDATA - VERSI FINAL ANTI GAGAL
+<pre id="appsCode" style="display:none">// INDEPROW - Script Otomatis POWERDATA + SITEDATA - VERSI FINAL
 // Sheet: https://docs.google.com/spreadsheets/d/1hrv2APNCmdz1T-ieWF7ZOcZyDdBvUqDPRSX8w7V4jVk/edit
 // PENTING: Setelah tempel kode ini, klik Save, lalu Deploy &gt; Manage deployments &gt; Edit (pensil) &gt; New version &gt; Deploy
 // Kalau cuma Save tapi tidak New version, URL lama tetap jalanin kode lama!
@@ -99,6 +99,15 @@ pre{background:#0f172a;color:#e5e7eb;padding:12px;border-radius:10px;overflow:au
 var SHEET_ID = '1hrv2APNCmdz1T-ieWF7ZOcZyDdBvUqDPRSX8w7V4jVk';
 var SHEET_NAME = 'POWERDATA';
 var HEADERS = ['timestamp','pic','input_by','site_id','site_name','cluster','kabupaten','oba','site_class','latitude','longitude','rectifier_jumlah','rectifier_1_baterai_ok','rectifier_1_baterai_nok','rectifier_1_tegangan','rectifier_1_arus','rectifier_1_bcl','rectifier_1_baterai_config','rectifier_2_baterai_ok','rectifier_2_baterai_nok','rectifier_2_tegangan','rectifier_2_arus','rectifier_2_bcl','rectifier_2_baterai_config','rectifier_3_baterai_ok','rectifier_3_baterai_nok','rectifier_3_tegangan','rectifier_3_arus','rectifier_3_bcl','rectifier_3_baterai_config','mainpower_jenis','mainpower_daya','mainpower_phasa','mainpower_v_rn','mainpower_v_sn','mainpower_v_tn','mainpower_v_rs','mainpower_v_st','mainpower_v_rt','mainpower_i_r','mainpower_i_s','mainpower_i_t','mainpower_gn','acpdb_v_rn','acpdb_v_sn','acpdb_v_tn','acpdb_v_rs','acpdb_v_st','acpdb_v_rt','acpdb_i_r','acpdb_i_s','acpdb_i_t','acpdb_gn','genset_ada','genset_jumlah','genset_1_jenis','genset_1_kva','genset_1_kondisi','genset_1_v_phn','genset_1_v_phph','genset_1_gn_ats','genset_1_running','genset_1_kerusakan','genset_2_jenis','genset_2_kva','genset_2_kondisi','genset_2_v_phn','genset_2_v_phph','genset_2_gn_ats','genset_2_running','genset_2_kerusakan','genset_3_jenis','genset_3_kva','genset_3_kondisi','genset_3_v_phn','genset_3_v_phph','genset_3_gn_ats','genset_3_running','genset_3_kerusakan','sps_daya_panel','sps_jumlah_panel','sps_panel_bagus','sps_panel_rusak','sps_konektor_karatan','sps_tegangan_output','sps_gn','sps_owner','alarm_main_fail','alarm_recti_fail','alarm_low_batt','alarm_high_temp','alarm_batt_stolen','alarm_door_recti','alarm_door_bts','alarm_genset_running','catatan','action_plan'];
+
+function logDebug(msg) {
+  try {
+    var ss = SpreadsheetApp.openById(SHEET_ID);
+    var log = ss.getSheetByName('LOG');
+    if (!log) log = ss.insertSheet('LOG');
+    log.appendRow([new Date(), String(msg).slice(0, 500)]);
+  } catch (e) {}
+}
 
 function getPowerSheet() {
   var ss = SpreadsheetApp.openById(SHEET_ID);
@@ -123,41 +132,84 @@ function saveData(data) {
   return row.length;
 }
 
+function getSitesFromSheet() {
+  var ss = SpreadsheetApp.openById(SHEET_ID);
+  var sh = ss.getSheetByName('SITEDATA') || ss.getSheetByName('DATASITE') || ss.getSheetByName('DATA SITE');
+  if (!sh) return [];
+  var values = sh.getDataRange().getValues();
+  if (values.length &lt; 2) return [];
+  var header = values[0].map(function(h){ return String(h).toLowerCase().trim(); });
+  function colIdx(names) {
+    for (var i = 0; i &lt; header.length; i++) {
+      for (var j = 0; j &lt; names.length; j++) {
+        if (header[i] === names[j] || header[i].indexOf(names[j]) !== -1) return i;
+      }
+    }
+    return -1;
+  }
+  var cId = colIdx(['site id', 'siteid', 'id']);
+  var cName = colIdx(['site name', 'sitename', 'nama site', 'nama']);
+  var cCluster = colIdx(['cluster']);
+  var cKab = colIdx(['kabupaten', 'kab']);
+  var cOba = colIdx(['oba']);
+  var cCls = colIdx(['site class', 'class', 'kelas']);
+  var cLat = colIdx(['latitude', 'lat']);
+  var cLng = colIdx(['longitude', 'lng', 'long']);
+  if (cId === -1) cId = 0; if (cName === -1) cName = 1; if (cCluster === -1) cCluster = 2; if (cKab === -1) cKab = 3; if (cOba === -1) cOba = 4; if (cCls === -1) cCls = 5; if (cLat === -1) cLat = 6; if (cLng === -1) cLng = 7;
+  var out = [];
+  for (var r = 1; r &lt; values.length; r++) {
+    var row = values[r];
+    var id = row[cId] ? String(row[cId]).trim() : '';
+    if (!id) continue;
+    out.push({id: id, name: row[cName] ? String(row[cName]).trim() : '', cluster: row[cCluster] ? String(row[cCluster]).trim() : '', kab: row[cKab] ? String(row[cKab]).trim() : '', oba: row[cOba] ? String(row[cOba]).trim() : '', cls: row[cCls] ? String(row[cCls]).trim() : '', lat: row[cLat] ? String(row[cLat]).trim() : '', lng: row[cLng] ? String(row[cLng]).trim() : ''});
+  }
+  return out;
+}
+
 function doPost(e) {
   try {
     var raw = '';
-    // 1) Kirim lewat form iframe: e.parameter.data
     if (e.parameter &amp;&amp; e.parameter.data) {
       raw = e.parameter.data;
     } else if (e.parameters &amp;&amp; e.parameters.data) {
       raw = e.parameters.data[0];
     } else if (e.postData &amp;&amp; e.postData.contents) {
-      // 2) Kirim lewat fetch text/plain: e.postData.contents
       raw = e.postData.contents;
     }
     if (!raw) {
-      return ContentService.createTextOutput(JSON.stringify({result:'error', message:'No data'})).setMimeType(ContentService.MimeType.JSON);
+      return ContentService.createTextOutput(JSON.stringify({result: 'error', message: 'No data'})).setMimeType(ContentService.MimeType.JSON);
     }
     var data = JSON.parse(raw);
     saveData(data);
-    return ContentService.createTextOutput(JSON.stringify({result:'ok'})).setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput(JSON.stringify({result: 'ok'})).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({result:'error', message: String(err)})).setMimeType(ContentService.MimeType.JSON);
+    logDebug('doPost error: ' + String(err));
+    return ContentService.createTextOutput(JSON.stringify({result: 'error', message: String(err)})).setMimeType(ContentService.MimeType.JSON);
   }
 }
 
 function doGet(e) {
-  // Test: buka URL di browser harus muncul INDEPROW POWERDATA OK
-  // Test simpan via GET: ?data={"site_id":"TEST"} - opsional
   try {
+    var action = e &amp;&amp; e.parameter ? e.parameter.action : '';
+    if (action === 'getSites') {
+      var sites = getSitesFromSheet();
+      var payload = JSON.stringify({result: 'ok', sites: sites});
+      var cb = e.parameter.callback;
+      if (cb) {
+        return ContentService.createTextOutput(cb + '(' + payload + ')').setMimeType(ContentService.MimeType.JAVASCRIPT);
+      }
+      return ContentService.createTextOutput(payload).setMimeType(ContentService.MimeType.JSON);
+    }
     if (e &amp;&amp; e.parameter &amp;&amp; e.parameter.data) {
       var data = JSON.parse(e.parameter.data);
       saveData(data);
       return ContentService.createTextOutput('SAVED VIA GET');
     }
-  } catch (err) {}
+  } catch (err) { logDebug('doGet error: ' + String(err)); }
+  logDebug('doGet dipanggil');
   return ContentService.createTextOutput('INDEPROW POWERDATA OK');
-}</pre>
+}
+</pre>
 <p class="mini">Script otomatis POWERDATA: Tidak perlu buat sheet manual. Script akan buat sheet <b>POWERDATA</b> + header otomatis di Sheet ini. Caranya: Salin Kode Apps Script di atas, buka Sheet &gt; Extensions &gt; Apps Script &gt; tempel &gt; Deploy &gt; New deployment &gt; Web app &gt; Execute as: Me &gt; Who has access: Anyone &gt; Deploy &gt; copy URL &gt; tempel di atas &gt; Simpan URL &gt; Tes Koneksi.</p>
 <label style="margin-top:14px">DATASITE Sorong <span>&mdash; Format: SiteID,SiteName,Cluster,Kabupaten,OBA,SiteClass,Lat,Lng</span></label>
 <textarea id="datasiteText" rows="5"></textarea>
@@ -170,7 +222,7 @@ function doGet(e) {
 <div class="card-head" onclick="toggleCard(this)"><div class="num">1</div><div><h2>Info Audit &amp; Site</h2><p>PIC, Site ID, dan lokasi.</p></div><div class="chev">&#9662;</div></div>
 <div class="card-body">
 <div class="g2"><div><label>Tanggal &amp; Jam</label><input id="timestamp" readonly></div><div><label>PIC *</label><select id="pic" required><option value="">Pilih PIC</option><option>Admin</option><option>Faulery</option><option>Rizal</option><option>Andi</option><option>Budi</option><option>Cezz</option><option>Firman</option><option>Haris</option><option>Iksan</option><option>Jufri</option><option>Muhaimin</option><option>Yusuf</option></select></div></div>
-<div class="g2"><div><label>Input By</label><input id="input_by" readonly placeholder="Otomatis dari PIC"></div><div><label>Site ID *</label><input id="site_id" list="siteList" placeholder="Ketik SRG001 / cari" required><datalist id="siteList"></datalist><div id="siteStatus" class="mini" style="margin-top:5px">Ketik Site ID, field di bawah akan terisi sendiri dari DATASITE.</div><label class="chip" style="margin-top:6px"><input type="checkbox" id="manualEdit"> EDIT MANUAL (BUKA KUNCI FIELD OTOMATIS)</label></div></div>
+<div class="g2"><div><label>Input By</label><input id="input_by" readonly placeholder="Otomatis dari PIC"></div><div><label>Site ID * (Hanya dari SITEDATA)</label><div style="display:flex;gap:8px"><select id="site_id" required style="flex:1"><option value="">-- Memuat SITEDATA... --</option></select><button type="button" class="btn-white small" onclick="loadSitesFromSheet()" style="white-space:nowrap">Refresh</button></div><div id="siteStatus" class="mini" style="margin-top:5px">Memuat Site ID dari sheet SITEDATA...</div><label class="chip" style="margin-top:6px"><input type="checkbox" id="manualEdit"> EDIT MANUAL (BUKA KUNCI FIELD OTOMATIS)</label></div></div>
 <div class="g2"><div><label>Site Name</label><input id="site_name" class="auto-field"></div><div><label>Cluster</label><input id="cluster" class="auto-field"></div></div>
 <input type="hidden" id="oba" class="auto-field"><div class="g2"><div><label>Kabupaten</label><input id="kabupaten" class="auto-field" placeholder="Sorong"></div><div><label>Site Class</label><select id="site_class" class="auto-field"><option value="">-</option><option>Macro</option><option>Micro</option><option>Mini</option><option>Outdoor</option><option>Indoor</option></select></div></div>
 <div class="g2"><div><label>Latitude</label><input id="latitude" class="auto-field" placeholder="-0.88..."></div><div><label>Longitude</label><input id="longitude" class="auto-field" placeholder="131.29..."></div></div>
@@ -291,16 +343,21 @@ var defaultSites=[
 {id:'SRG005',name:'Makbon',cluster:'Sorong',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.743',lng:'131.541'},
 {id:'SRG006',name:'Aimas',cluster:'Aimas',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.950',lng:'131.390'}
 ];
-function loadSites(){ try{var s=JSON.parse(localStorage.getItem(DS)); if(s&&s.length) return s;}catch(e){} return defaultSites; }
-function saveSites(a){ localStorage.setItem(DS, JSON.stringify(a)); renderDatasite(); renderDatalist(); }
-function renderDatalist(){ var dl=document.getElementById('siteList'); dl.innerHTML=''; loadSites().forEach(function(s){ var o=document.createElement('option'); o.value=s.id; o.label=s.name+' - '+s.cluster; dl.appendChild(o); }); }
-function renderDatasite(){ document.getElementById('datasiteText').value=loadSites().map(function(s){ return [s.id,s.name,s.cluster,s.kab,s.oba,s.cls,s.lat,s.lng].join(','); }).join('\n'); }
-function saveDatasite(){ var arr=[]; document.getElementById('datasiteText').value.trim().split('\n').forEach(function(l){ var p=l.split(',').map(function(x){return x.trim()}); if(p[0]) arr.push({id:p[0],name:p[1]||'',cluster:p[2]||'',kab:p[3]||'',oba:p[4]||'',cls:p[5]||'',lat:p[6]||'',lng:p[7]||''}); }); saveSites(arr); alert('DATASITE tersimpan: '+arr.length+' site'); }
-function resetDatasite(){ saveSites(defaultSites); }
+var SITES = [];
+function loadSites(){ return SITES; }
+function saveSites(a){ SITES = a || []; renderSiteSelect(); try{ localStorage.setItem(DS, JSON.stringify(SITES)); }catch(e){} }
+function renderSiteSelect(){ var sel=document.getElementById('site_id'); if(!sel) return; var cur=sel.value; sel.innerHTML='<option value="">-- Pilih Site ID dari SITEDATA --</option>'; SITES.forEach(function(s){ var o=document.createElement('option'); o.value=s.id; o.textContent=s.id+' - '+s.name+' ('+s.cluster+')'; sel.appendChild(o); }); if(cur) sel.value=cur; var st=document.getElementById('siteStatus'); if(st){ if(SITES.length) st.innerHTML='<span class="site-ok">'+SITES.length+' Site dimuat dari SITEDATA. Pilih Site ID di atas.</span>'; else st.innerHTML='Belum ada Site dari SITEDATA. Klik Refresh.'; } }
+function renderDatalist(){ renderSiteSelect(); }
+function renderDatasite(){ var el=document.getElementById('datasiteText'); if(el) el.value=SITES.map(function(s){ return [s.id,s.name,s.cluster,s.kab,s.oba,s.cls,s.lat,s.lng].join(','); }).join('\n'); }
+function saveDatasite(){ alert('DATASITE sekarang dari sheet SITEDATA, tidak bisa edit manual dari form. Edit di Sheet SITEDATA lalu klik Refresh.'); }
+function resetDatasite(){ loadSitesFromSheet(); }
+function handleSitesResponse(data){ if(data && data.result==='ok' && data.sites){ saveSites(data.sites); } else if(Array.isArray(data)){ saveSites(data); } else { var st=document.getElementById('siteStatus'); if(st) st.innerHTML='<span class="site-no">Gagal muat SITEDATA: '+(data && data.message ? data.message : 'cek Apps Script')+'</span>'; var sel=document.getElementById('site_id'); if(sel) sel.innerHTML='<option value="">-- Gagal muat SITEDATA, klik Refresh --</option>'; } }
+function loadSitesFromSheet(){ var st=document.getElementById('siteStatus'); if(st) st.innerHTML='Memuat SITEDATA dari Sheet...'; var url=(typeof AUTO_APPS_URL!=='undefined' && AUTO_APPS_URL)?AUTO_APPS_URL:localStorage.getItem(CFG); if(!url){ if(st) st.innerHTML='<span class="site-no">URL Apps Script belum diatur.</span>'; return; } var cb='handleSitesResponse'; window[cb]=handleSitesResponse; var s=document.createElement('script'); s.src=url+'?action=getSites&callback='+cb+'&_='+Date.now(); s.onerror=function(){ if(st) st.innerHTML='<span class="site-no">Gagal muat SITEDATA. Cek koneksi / Deploy Anyone. Klik Refresh untuk coba lagi.</span>'; }; document.body.appendChild(s); setTimeout(function(){ try{document.body.removeChild(s);}catch(e){} }, 8000); }
+
 function nowStr(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0'); }
 function toggleCard(el){ var body=el.parentElement.querySelector('.card-body'); if(!body) return; var open=body.style.display!=='none'; body.style.display=open?'none':'block'; el.querySelector('.chev').textContent=open?'\u25B6':'\u25BC'; }
 function updateProgress(){ var req=['pic','site_id']; var filled=req.filter(function(id){ return document.getElementById(id).value.trim()!==''; }).length; var pct=Math.round((filled/req.length)*100); document.getElementById('bar').style.width=pct+'%'; }
-function init(){ document.getElementById('timestamp').value=nowStr(); document.getElementById('appsUrl').value=localStorage.getItem(CFG)||''; updateConn(); renderDatalist(); renderDatasite(); renderRectifier(); renderGenset(); updatePhasa(); renderHistory(); try{ var draft=JSON.parse(localStorage.getItem(DRAFT)); if(draft){ Object.keys(draft).forEach(function(k){ var el=document.getElementById(k); if(el && (el.tagName==='INPUT'||el.tagName==='SELECT'||el.tagName==='TEXTAREA')){ if(el.type==='checkbox') el.checked=draft[k]==='VALID'; else el.value=draft[k]; } }); document.getElementById('draftInfo').textContent='Draft: dipulihkan'; if(draft.site_id) fillFromSite(draft.site_id); for(var ri=1;ri<=3;ri++){ if(draft['rectifier_'+ri+'_baterai_ok']) setBattValue(ri,'ok', draft['rectifier_'+ri+'_baterai_ok']); if(draft['rectifier_'+ri+'_baterai_nok']) setBattValue(ri,'nok', draft['rectifier_'+ri+'_baterai_nok']); } } }catch(e){} setInterval(autoDraft, 30000); document.getElementById('auditForm').addEventListener('input',function(){ updateProgress(); }); updateProgress(); }
+function init(){ document.getElementById('timestamp').value=nowStr(); document.getElementById('appsUrl').value=localStorage.getItem(CFG)||''; updateConn(); renderDatalist(); renderDatasite(); renderRectifier(); renderGenset(); updatePhasa(); loadSitesFromSheet(); renderHistory(); try{ var draft=JSON.parse(localStorage.getItem(DRAFT)); if(draft){ Object.keys(draft).forEach(function(k){ var el=document.getElementById(k); if(el && (el.tagName==='INPUT'||el.tagName==='SELECT'||el.tagName==='TEXTAREA')){ if(el.type==='checkbox') el.checked=draft[k]==='VALID'; else el.value=draft[k]; } }); document.getElementById('draftInfo').textContent='Draft: dipulihkan'; if(draft.site_id) fillFromSite(draft.site_id); for(var ri=1;ri<=3;ri++){ if(draft['rectifier_'+ri+'_baterai_ok']) setBattValue(ri,'ok', draft['rectifier_'+ri+'_baterai_ok']); if(draft['rectifier_'+ri+'_baterai_nok']) setBattValue(ri,'nok', draft['rectifier_'+ri+'_baterai_nok']); } } }catch(e){} setInterval(autoDraft, 30000); document.getElementById('auditForm').addEventListener('input',function(){ updateProgress(); }); updateProgress(); }
 document.addEventListener('input', function(e){
   if(e.target.classList && (e.target.classList.contains('only-number') || e.target.classList.contains('batt-jumlah'))){
     var v = e.target.value.replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1');
@@ -331,7 +388,7 @@ function lockAutoFields(lock){ ['site_name','cluster','kabupaten','oba','site_cl
 function fillFromSite(siteId){
   var v=(siteId||'').trim().toLowerCase();
   var status=document.getElementById('siteStatus');
-  if(!v){ if(status) status.innerHTML='Ketik Site ID, field di bawah akan terisi sendiri dari DATASITE.'; lockAutoFields(false); return null; }
+  if(!v){ if(status) status.innerHTML='Pilih Site ID dari SITEDATA di atas.'; lockAutoFields(false); return null; }
   var s=loadSites().find(function(x){return x.id.toLowerCase()===v});
   if(s){
     document.getElementById('site_name').value=s.name||'';
@@ -342,17 +399,15 @@ function fillFromSite(siteId){
     document.getElementById('latitude').value=s.lat||'';
     document.getElementById('longitude').value=s.lng||'';
     lockAutoFields(true);
-    if(status) status.innerHTML='<span class="site-ok">Ditemukan: '+s.id+' - '+s.name+' | Longlat dari DATASITE: '+s.lat+', '+s.lng+'</span>';
+    if(status) status.innerHTML='<span class="site-ok">Ditemukan di SITEDATA: '+s.id+' - '+s.name+' | Longlat: '+s.lat+', '+s.lng+'</span>';
     return s;
   } else {
-    if(status) status.innerHTML='<span class="site-no">Site '+siteId+' tidak ada di DATASITE. Field di bawah bisa diisi manual.</span>';
+    if(status) status.innerHTML='<span class="site-no">Site '+siteId+' tidak ada di SITEDATA. Pilih yang ada di daftar.</span>';
     lockAutoFields(false); return null;
   }
 }
 function handleSiteInput(){ fillFromSite(document.getElementById('site_id').value); updateProgress(); }
-document.getElementById('site_id').addEventListener('input', handleSiteInput);
 document.getElementById('site_id').addEventListener('change', handleSiteInput);
-document.getElementById('site_id').addEventListener('blur', handleSiteInput);
 document.getElementById('manualEdit').addEventListener('change',function(){ lockAutoFields(!this.checked); if(this.checked){ document.getElementById('siteStatus').innerHTML='Mode edit manual aktif.'; } else { fillFromSite(document.getElementById('site_id').value); } });
 document.getElementById('rectifier_jumlah').addEventListener('change',renderRectifier);
 document.getElementById('genset_jumlah').addEventListener('change',renderGenset);
@@ -422,7 +477,7 @@ function collect(){ var o={}; o.timestamp=document.getElementById('timestamp').v
 function getHistory(){ try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return []} }
 function saveHistory(a){ localStorage.setItem(LS, JSON.stringify(a)); }
 function saveLocal(){ var d=collect(); if(!d.pic||!d.site_id){ alert('Isi dulu PIC dan Site ID'); return; } var h=getHistory(); h.unshift(d); saveHistory(h.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); document.getElementById('timestamp').value=nowStr(); alert('Tersimpan lokal. Total: '+h.length); }
-async function sendToSheet(){ var d=collect(); if(!d.pic||!d.site_id){ alert('Isi dulu PIC dan Site ID'); return; } var url=(typeof AUTO_APPS_URL!=='undefined' && AUTO_APPS_URL)?AUTO_APPS_URL:localStorage.getItem(CFG); if(!url){ alert('Koneksi Database belum diatur Admin. Data disimpan lokal dulu.'); saveLocal(); return; } url=url.trim(); if(url.indexOf('/dev')!==-1){ alert('URL masih /dev, ganti ke URL /exec dari Deploy. Data disimpan lokal dulu.'); saveLocal(); return; } if(url.indexOf('/exec')===-1){ alert('URL Apps Script salah, harus berakhiran /exec. Data disimpan lokal dulu.'); saveLocal(); return; } var saved=false; try{ var iframe=document.getElementById('indeprow_hidden'); var form=document.createElement('form'); form.method='POST'; form.action=url; form.target='indeprow_hidden'; form.style.display='none'; var inp=document.createElement('input'); inp.type='hidden'; inp.name='data'; inp.value=JSON.stringify(d); form.appendChild(inp); document.body.appendChild(form); form.submit(); setTimeout(function(){ try{ document.body.removeChild(form); }catch(e){} }, 3000); saved=true; }catch(e){ saved=false; } if(saved){ var h=getHistory(); h.unshift(d); saveHistory(h.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); alert('Terkirim ke Database. Tunggu 3 detik lalu cek sheet POWERDATA. Juga tersimpan lokal.'); return; } try{ await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}); var h2=getHistory(); h2.unshift(d); saveHistory(h2.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); alert('Terkirim ke Database (cadangan). Cek sheet POWERDATA.'); }catch(e){ alert('Gagal kirim, disimpan lokal. Cek: 1) Apps Script sudah di-Save + Deploy New Version, 2) Who has access: Anyone, 3) URL /exec. Data aman di History Lokal.'); saveLocal(); } }
+async function sendToSheet(){ var d=collect(); if(!d.pic||!d.site_id){ alert('Isi dulu PIC dan Site ID'); return; } var url=(typeof AUTO_APPS_URL!=='undefined' && AUTO_APPS_URL)?AUTO_APPS_URL:localStorage.getItem(CFG); if(!url){ alert('Koneksi Database belum diatur Admin. Data disimpan lokal dulu.'); saveLocal(); return; } url=url.trim(); if(url.indexOf('/dev')!==-1){ alert('URL masih /dev, ganti ke /exec. Data disimpan lokal dulu.'); saveLocal(); return; } if(url.indexOf('/exec')===-1){ alert('URL harus berakhiran /exec. Data disimpan lokal dulu.'); saveLocal(); return; } try{ var iframe=document.getElementById('indeprow_hidden'); iframe.src=url+'?data='+encodeURIComponent(JSON.stringify(d)); var h=getHistory(); h.unshift(d); saveHistory(h.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); alert('Terkirim via GET ke Database. Tunggu 5 detik lalu Refresh sheet POWERDATA. Juga tersimpan lokal.'); return; }catch(e){} try{ var form=document.createElement('form'); form.method='POST'; form.action=url; form.target='indeprow_hidden'; form.style.display='none'; var inp=document.createElement('input'); inp.type='hidden'; inp.name='data'; inp.value=JSON.stringify(d); form.appendChild(inp); document.body.appendChild(form); form.submit(); setTimeout(function(){ try{document.body.removeChild(form);}catch(e){} },3000); var h2=getHistory(); h2.unshift(d); saveHistory(h2.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); alert('Terkirim via POST ke Database. Tunggu 5 detik lalu Refresh POWERDATA.'); return; }catch(e2){} try{ await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}); var h3=getHistory(); h3.unshift(d); saveHistory(h3.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); alert('Terkirim via Fetch ke Database. Cek POWERDATA.'); }catch(e3){ alert('Gagal kirim, disimpan lokal. Cek Apps Script > Executions, apakah ada yang masuk?'); saveLocal(); } }
 function rowToLine(d){ var h=document.getElementById('headerRow').value.split('|'); return h.map(function(k){ var v=d[k]!==undefined?String(d[k]):''; return v.replace(/\\t/g,' ').replace(/\\n/g,' '); }).join('\\t'); }
 function copyLastRow(){ var h=getHistory(); var d=h.length?h[0]:collect(); if(!d.pic||!d.site_id){ alert('Isi dulu form'); return; } navigator.clipboard.writeText(rowToLine(d)).then(function(){ alert('Baris tersalin. Tempel di Sheet.'); }); }
 function copyHeader(){ navigator.clipboard.writeText(document.getElementById('headerRow').value.replace(/\\|/g,'\\t')).then(function(){ alert('Header tersalin'); }); }
