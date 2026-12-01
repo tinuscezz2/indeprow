@@ -252,16 +252,16 @@ function doGet() {
 // Cara admin: isi URL Deploy Apps Script POWERDATA di bawah ini sekali saja,
 // lalu upload file ini ke GitHub. Pengguna tidak perlu isi URL lagi.
 // Contoh: var AUTO_APPS_URL = 'https://script.google.com/macros/s/XXXX/exec';
-var AUTO_APPS_URL = '';
+var AUTO_APPS_URL = 'https://script.google.com/macros/s/AKfycbypPAeyVPFzHAWIvOelZfjzA2MocoxVWwX2dq37y2BlOX8JvESd01jxBBpamcTCjw76/exec';
 // ============================================================
 var LS='indeprow_audits_v1', DS='indeprow_datasite_v1', CFG='indeprow_config_v1', DRAFT='indeprow_draft_v1';
 var defaultSites=[
-{id:'SRG001',name:'Sorong Kota',cluster:'Sorong Kota',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.876',lng:'131.260'},
-{id:'SRG002',name:'Malanu',cluster:'Sorong Timur',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.879',lng:'131.303'},
-{id:'SRG003',name:'Klasaman',cluster:'Sorong Kota',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.907',lng:'131.327'},
-{id:'SRG004',name:'Klamono',cluster:'Sorong',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.893',lng:'131.335'},
-{id:'SRG005',name:'Makbon',cluster:'Sorong',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.743',lng:'131.541'},
-{id:'SRG006',name:'Aimas',cluster:'Aimas',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.950',lng:'131.390'}
+{id:'SON001',name:'Sorong Kota',cluster:'Sorong Kota',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.876',lng:'131.260'},
+{id:'WSI002',name:'Malanu',cluster:'Sorong Timur',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.879',lng:'131.303'},
+{id:'FFK003',name:'Klasaman',cluster:'Sorong Kota',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.907',lng:'131.327'},
+{id:'TMB004',name:'Klamono',cluster:'Sorong',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.893',lng:'131.335'},
+{id:'KMN005',name:'Makbon',cluster:'Sorong',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.743',lng:'131.541'},
+{id:'NTI071',name:'Aimas',cluster:'Aimas',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.950',lng:'131.390'}
 ];
 function loadSites(){ try{var s=JSON.parse(localStorage.getItem(DS)); if(s&&s.length) return s;}catch(e){} return defaultSites; }
 function saveSites(a){ localStorage.setItem(DS, JSON.stringify(a)); renderDatasite(); renderDatalist(); }
