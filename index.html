@@ -90,9 +90,11 @@ pre{background:#0f172a;color:#e5e7eb;padding:12px;border-radius:10px;overflow:au
 <input id="appsUrl" placeholder="https://script.google.com/macros/s/XXXX/exec">
 <div class="row" style="margin-top:8px"><button class="btn-dark small" onclick="saveConfig()">Simpan URL</button><button class="btn-white small" onclick="testConfig()">Tes Koneksi</button><button class="btn-white small" onclick="copyHeader()">Salin Header Sheet</button><button class="btn-white small" onclick="copyAppsCode()">Salin Kode Apps Script</button></div>
 <textarea id="headerRow" style="display:none" readonly style="margin-top:10px">timestamp|pic|input_by|site_id|site_name|cluster|kabupaten|oba|site_class|latitude|longitude|rectifier_jumlah|rectifier_1_baterai_ok|rectifier_1_baterai_nok|rectifier_1_tegangan|rectifier_1_arus|rectifier_1_bcl|rectifier_1_baterai_config|rectifier_2_baterai_ok|rectifier_2_baterai_nok|rectifier_2_tegangan|rectifier_2_arus|rectifier_2_bcl|rectifier_2_baterai_config|rectifier_3_baterai_ok|rectifier_3_baterai_nok|rectifier_3_tegangan|rectifier_3_arus|rectifier_3_bcl|rectifier_3_baterai_config|mainpower_jenis|mainpower_daya|mainpower_phasa|mainpower_v_rn|mainpower_v_sn|mainpower_v_tn|mainpower_v_rs|mainpower_v_st|mainpower_v_rt|mainpower_i_r|mainpower_i_s|mainpower_i_t|mainpower_gn|acpdb_v_rn|acpdb_v_sn|acpdb_v_tn|acpdb_v_rs|acpdb_v_st|acpdb_v_rt|acpdb_i_r|acpdb_i_s|acpdb_i_t|acpdb_gn|genset_ada|genset_jumlah|genset_1_jenis|genset_1_kva|genset_1_kondisi|genset_1_v_phn|genset_1_v_phph|genset_1_gn_ats|genset_1_running|genset_1_kerusakan|genset_2_jenis|genset_2_kva|genset_2_kondisi|genset_2_v_phn|genset_2_v_phph|genset_2_gn_ats|genset_2_running|genset_2_kerusakan|genset_3_jenis|genset_3_kva|genset_3_kondisi|genset_3_v_phn|genset_3_v_phph|genset_3_gn_ats|genset_3_running|genset_3_kerusakan|sps_daya_panel|sps_jumlah_panel|sps_panel_bagus|sps_panel_rusak|sps_konektor_karatan|sps_tegangan_output|sps_gn|sps_owner|alarm_main_fail|alarm_recti_fail|alarm_low_batt|alarm_high_temp|alarm_batt_stolen|alarm_door_recti|alarm_door_bts|alarm_genset_running|catatan|action_plan</textarea>
-<pre id="appsCode" style="display:none">// INDEPROW - Script Otomatis POWERDATA
+<pre id="appsCode" style="display:none">// INDEPROW - Script Otomatis POWERDATA - VERSI FINAL ANTI GAGAL
 // Sheet: https://docs.google.com/spreadsheets/d/1hrv2APNCmdz1T-ieWF7ZOcZyDdBvUqDPRSX8w7V4jVk/edit
-// Cara pakai: Buka Sheet &gt; Extensions &gt; Apps Script &gt; hapus semua kode lama &gt; tempel kode ini &gt; Deploy &gt; New deployment &gt; Web app &gt; Execute as: Me &gt; Who has access: Anyone &gt; Deploy &gt; copy URL ke form INDEPROW
+// PENTING: Setelah tempel kode ini, klik Save, lalu Deploy &gt; Manage deployments &gt; Edit (pensil) &gt; New version &gt; Deploy
+// Kalau cuma Save tapi tidak New version, URL lama tetap jalanin kode lama!
+// Deploy setting: Execute as: Me, Who has access: Anyone
 
 var SHEET_ID = '1hrv2APNCmdz1T-ieWF7ZOcZyDdBvUqDPRSX8w7V4jVk';
 var SHEET_NAME = 'POWERDATA';
@@ -104,31 +106,56 @@ function getPowerSheet() {
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
   }
-  // Jika baris 1 kosong, tulis header otomatis
   if (sh.getLastRow() === 0 || sh.getRange(1, 1, 1, 1).getValue() === '') {
     sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   }
   return sh;
 }
 
+function saveData(data) {
+  var sh = getPowerSheet();
+  var row = HEADERS.map(function(h) {
+    var v = data[h];
+    if (v === undefined || v === null) return '';
+    return String(v);
+  });
+  sh.appendRow(row);
+  return row.length;
+}
+
 function doPost(e) {
   try {
-    var sh = getPowerSheet();
-    var data = JSON.parse(e.postData.contents);
-    // Urutkan sesuai HEADERS, kalau field tidak ada isi ''
-    var row = HEADERS.map(function(h) {
-      var v = data[h];
-      if (v === undefined || v === null) return '';
-      return String(v);
-    });
-    sh.appendRow(row);
+    var raw = '';
+    // 1) Kirim lewat form iframe: e.parameter.data
+    if (e.parameter &amp;&amp; e.parameter.data) {
+      raw = e.parameter.data;
+    } else if (e.parameters &amp;&amp; e.parameters.data) {
+      raw = e.parameters.data[0];
+    } else if (e.postData &amp;&amp; e.postData.contents) {
+      // 2) Kirim lewat fetch text/plain: e.postData.contents
+      raw = e.postData.contents;
+    }
+    if (!raw) {
+      return ContentService.createTextOutput(JSON.stringify({result:'error', message:'No data'})).setMimeType(ContentService.MimeType.JSON);
+    }
+    var data = JSON.parse(raw);
+    saveData(data);
     return ContentService.createTextOutput(JSON.stringify({result:'ok'})).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService.createTextOutput(JSON.stringify({result:'error', message: String(err)})).setMimeType(ContentService.MimeType.JSON);
   }
 }
 
-function doGet() {
+function doGet(e) {
+  // Test: buka URL di browser harus muncul INDEPROW POWERDATA OK
+  // Test simpan via GET: ?data={"site_id":"TEST"} - opsional
+  try {
+    if (e &amp;&amp; e.parameter &amp;&amp; e.parameter.data) {
+      var data = JSON.parse(e.parameter.data);
+      saveData(data);
+      return ContentService.createTextOutput('SAVED VIA GET');
+    }
+  } catch (err) {}
   return ContentService.createTextOutput('INDEPROW POWERDATA OK');
 }</pre>
 <p class="mini">Script otomatis POWERDATA: Tidak perlu buat sheet manual. Script akan buat sheet <b>POWERDATA</b> + header otomatis di Sheet ini. Caranya: Salin Kode Apps Script di atas, buka Sheet &gt; Extensions &gt; Apps Script &gt; tempel &gt; Deploy &gt; New deployment &gt; Web app &gt; Execute as: Me &gt; Who has access: Anyone &gt; Deploy &gt; copy URL &gt; tempel di atas &gt; Simpan URL &gt; Tes Koneksi.</p>
@@ -228,6 +255,7 @@ function doGet() {
 </div>
 </div>
 </form>
+<iframe name="indeprow_hidden" id="indeprow_hidden" style="display:none;width:0;height:0;border:0"></iframe>
 
 <div class="card">
 <div class="card-head"><div class="num" style="background:#059669">H</div><div><h2>History Lokal</h2><p>Tersimpan di HP ini. Bisa export CSV atau salin baris.</p></div></div>
@@ -394,8 +422,7 @@ function collect(){ var o={}; o.timestamp=document.getElementById('timestamp').v
 function getHistory(){ try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return []} }
 function saveHistory(a){ localStorage.setItem(LS, JSON.stringify(a)); }
 function saveLocal(){ var d=collect(); if(!d.pic||!d.site_id){ alert('Isi dulu PIC dan Site ID'); return; } var h=getHistory(); h.unshift(d); saveHistory(h.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); document.getElementById('timestamp').value=nowStr(); alert('Tersimpan lokal. Total: '+h.length); }
-async function sendToSheet(){ var d=collect(); if(!d.pic||!d.site_id){ alert('Isi dulu PIC dan Site ID'); return; } var url=(typeof AUTO_APPS_URL!=='undefined' && AUTO_APPS_URL)?AUTO_APPS_URL:localStorage.getItem(CFG); if(!url){ alert('Koneksi Database belum diatur Admin. Data disimpan lokal dulu.'); saveLocal(); return; } url=url.trim(); if(url.indexOf('/dev')!==-1){ alert('URL masih /dev, ganti ke URL /exec dari Deploy. Data disimpan lokal dulu.'); saveLocal(); return; } if(url.indexOf('/exec')===-1){ alert('URL Apps Script salah, harus berakhiran /exec. Cek Deploy. Data disimpan lokal dulu.'); saveLocal(); return; } try{ await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}); var h=getHistory(); h.unshift(d); saveHistory(h.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); alert('Disimpan ke Database. Cek sheet POWERDATA. Juga tersimpan lokal.'); }catch(e){ try{ var fd=new FormData(); fd.append('data', JSON.stringify(d)); await fetch(url,{method:'POST',mode:'no-cors',body:fd}); var h2=getHistory(); h2.unshift(d); saveHistory(h2.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); alert('Disimpan ke Database (cara ke-2). Cek sheet POWERDATA.'); }catch(e2){ alert('Gagal kirim, disimpan lokal. Penyebab: '+e.message+'
-Cek: 1) Deploy sudah Anyone, 2) URL sudah /exec (bukan /dev), 3) Apps Script sudah di-Save. Data tetap aman di History Lokal.'); saveLocal(); } } }
+async function sendToSheet(){ var d=collect(); if(!d.pic||!d.site_id){ alert('Isi dulu PIC dan Site ID'); return; } var url=(typeof AUTO_APPS_URL!=='undefined' && AUTO_APPS_URL)?AUTO_APPS_URL:localStorage.getItem(CFG); if(!url){ alert('Koneksi Database belum diatur Admin. Data disimpan lokal dulu.'); saveLocal(); return; } url=url.trim(); if(url.indexOf('/dev')!==-1){ alert('URL masih /dev, ganti ke URL /exec dari Deploy. Data disimpan lokal dulu.'); saveLocal(); return; } if(url.indexOf('/exec')===-1){ alert('URL Apps Script salah, harus berakhiran /exec. Data disimpan lokal dulu.'); saveLocal(); return; } var saved=false; try{ var iframe=document.getElementById('indeprow_hidden'); var form=document.createElement('form'); form.method='POST'; form.action=url; form.target='indeprow_hidden'; form.style.display='none'; var inp=document.createElement('input'); inp.type='hidden'; inp.name='data'; inp.value=JSON.stringify(d); form.appendChild(inp); document.body.appendChild(form); form.submit(); setTimeout(function(){ try{ document.body.removeChild(form); }catch(e){} }, 3000); saved=true; }catch(e){ saved=false; } if(saved){ var h=getHistory(); h.unshift(d); saveHistory(h.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); alert('Terkirim ke Database. Tunggu 3 detik lalu cek sheet POWERDATA. Juga tersimpan lokal.'); return; } try{ await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}); var h2=getHistory(); h2.unshift(d); saveHistory(h2.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); alert('Terkirim ke Database (cadangan). Cek sheet POWERDATA.'); }catch(e){ alert('Gagal kirim, disimpan lokal. Cek: 1) Apps Script sudah di-Save + Deploy New Version, 2) Who has access: Anyone, 3) URL /exec. Data aman di History Lokal.'); saveLocal(); } }
 function rowToLine(d){ var h=document.getElementById('headerRow').value.split('|'); return h.map(function(k){ var v=d[k]!==undefined?String(d[k]):''; return v.replace(/\\t/g,' ').replace(/\\n/g,' '); }).join('\\t'); }
 function copyLastRow(){ var h=getHistory(); var d=h.length?h[0]:collect(); if(!d.pic||!d.site_id){ alert('Isi dulu form'); return; } navigator.clipboard.writeText(rowToLine(d)).then(function(){ alert('Baris tersalin. Tempel di Sheet.'); }); }
 function copyHeader(){ navigator.clipboard.writeText(document.getElementById('headerRow').value.replace(/\\|/g,'\\t')).then(function(){ alert('Header tersalin'); }); }
