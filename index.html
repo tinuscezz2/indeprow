@@ -256,12 +256,12 @@ var AUTO_APPS_URL = 'https://script.google.com/macros/s/AKfycbypPAeyVPFzHAWIvOel
 // ============================================================
 var LS='indeprow_audits_v1', DS='indeprow_datasite_v1', CFG='indeprow_config_v1', DRAFT='indeprow_draft_v1';
 var defaultSites=[
-{id:'SON001',name:'Sorong Kota',cluster:'Sorong Kota',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.876',lng:'131.260'},
-{id:'WSI002',name:'Malanu',cluster:'Sorong Timur',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.879',lng:'131.303'},
-{id:'FFK003',name:'Klasaman',cluster:'Sorong Kota',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.907',lng:'131.327'},
-{id:'TMB004',name:'Klamono',cluster:'Sorong',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.893',lng:'131.335'},
-{id:'KMN005',name:'Makbon',cluster:'Sorong',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.743',lng:'131.541'},
-{id:'NTI071',name:'Aimas',cluster:'Aimas',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.950',lng:'131.390'}
+{id:'SRG001',name:'Sorong Kota',cluster:'Sorong Kota',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.876',lng:'131.260'},
+{id:'SRG002',name:'Malanu',cluster:'Sorong Timur',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.879',lng:'131.303'},
+{id:'SRG003',name:'Klasaman',cluster:'Sorong Kota',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.907',lng:'131.327'},
+{id:'SRG004',name:'Klamono',cluster:'Sorong',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.893',lng:'131.335'},
+{id:'SRG005',name:'Makbon',cluster:'Sorong',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.743',lng:'131.541'},
+{id:'SRG006',name:'Aimas',cluster:'Aimas',kab:'Sorong',oba:'OBA Sorong',cls:'Macro',lat:'-0.950',lng:'131.390'}
 ];
 function loadSites(){ try{var s=JSON.parse(localStorage.getItem(DS)); if(s&&s.length) return s;}catch(e){} return defaultSites; }
 function saveSites(a){ localStorage.setItem(DS, JSON.stringify(a)); renderDatasite(); renderDatalist(); }
@@ -297,7 +297,7 @@ document.addEventListener('paste', function(e){
 function autoDraft(){ var d=collect(); localStorage.setItem(DRAFT, JSON.stringify(d)); document.getElementById('draftInfo').textContent='Draft: tersimpan '+nowStr().slice(11,19); }
 function updateConn(){ var u=(typeof AUTO_APPS_URL!=='undefined' && AUTO_APPS_URL)?AUTO_APPS_URL:localStorage.getItem(CFG); document.getElementById('connStatus').textContent=u?'Sheet: Tersambung Otomatis':'Sheet: Belum tersambung'; }
 function saveConfig(){ var u=document.getElementById('appsUrl').value.trim(); localStorage.setItem(CFG,u); updateConn(); alert('URL Apps Script tersimpan'); }
-async function testConfig(){ var u=(typeof AUTO_APPS_URL!=='undefined' && AUTO_APPS_URL)?AUTO_APPS_URL:localStorage.getItem(CFG); if(!u){ alert('URL Apps Script belum diatur Admin'); return; } try{ var r=await fetch(u); var t=await r.text(); alert('Tes OK: '+t.slice(0,80)); }catch(e){ alert('Tes gagal, cek Deploy Anyone. '+e.message); } }
+async function testConfig(){ var u=(typeof AUTO_APPS_URL!=='undefined' && AUTO_APPS_URL)?AUTO_APPS_URL:localStorage.getItem(CFG); if(!u){ alert('URL Apps Script belum diatur Admin'); return; } try{ await fetch(u,{method:'GET',mode:'no-cors'}); alert('Tes terkirim (no-cors). Kalau Deploy sudah Anyone dan URL /exec, Simpan ke Database akan masuk. Cek sheet POWERDATA setelah coba simpan 1 data.'); }catch(e){ alert('Tes gagal, cek Deploy Anyone dan URL /exec. '+e.message); } }
 document.getElementById('pic').addEventListener('change',function(){ document.getElementById('input_by').value=this.value; });
 function lockAutoFields(lock){ ['site_name','cluster','kabupaten','oba','site_class','latitude','longitude'].forEach(function(id){ var el=document.getElementById(id); if(el) el.readOnly = lock && !document.getElementById('manualEdit').checked; }); }
 function fillFromSite(siteId){
@@ -394,7 +394,8 @@ function collect(){ var o={}; o.timestamp=document.getElementById('timestamp').v
 function getHistory(){ try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return []} }
 function saveHistory(a){ localStorage.setItem(LS, JSON.stringify(a)); }
 function saveLocal(){ var d=collect(); if(!d.pic||!d.site_id){ alert('Isi dulu PIC dan Site ID'); return; } var h=getHistory(); h.unshift(d); saveHistory(h.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); document.getElementById('timestamp').value=nowStr(); alert('Tersimpan lokal. Total: '+h.length); }
-async function sendToSheet(){ var d=collect(); if(!d.pic||!d.site_id){ alert('Isi dulu PIC dan Site ID'); return; } var url=(typeof AUTO_APPS_URL!=='undefined' && AUTO_APPS_URL)?AUTO_APPS_URL:localStorage.getItem(CFG); if(!url){ alert('Koneksi Database belum diatur Admin. Data disimpan lokal dulu.'); saveLocal(); return; } try{ await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}); var h=getHistory(); h.unshift(d); saveHistory(h.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); alert('Disimpan ke Database. Cek Sheet. Juga tersimpan lokal.'); }catch(e){ alert('Gagal kirim, disimpan lokal. '+e.message); saveLocal(); } }
+async function sendToSheet(){ var d=collect(); if(!d.pic||!d.site_id){ alert('Isi dulu PIC dan Site ID'); return; } var url=(typeof AUTO_APPS_URL!=='undefined' && AUTO_APPS_URL)?AUTO_APPS_URL:localStorage.getItem(CFG); if(!url){ alert('Koneksi Database belum diatur Admin. Data disimpan lokal dulu.'); saveLocal(); return; } url=url.trim(); if(url.indexOf('/dev')!==-1){ alert('URL masih /dev, ganti ke URL /exec dari Deploy. Data disimpan lokal dulu.'); saveLocal(); return; } if(url.indexOf('/exec')===-1){ alert('URL Apps Script salah, harus berakhiran /exec. Cek Deploy. Data disimpan lokal dulu.'); saveLocal(); return; } try{ await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}); var h=getHistory(); h.unshift(d); saveHistory(h.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); alert('Disimpan ke Database. Cek sheet POWERDATA. Juga tersimpan lokal.'); }catch(e){ try{ var fd=new FormData(); fd.append('data', JSON.stringify(d)); await fetch(url,{method:'POST',mode:'no-cors',body:fd}); var h2=getHistory(); h2.unshift(d); saveHistory(h2.slice(0,500)); localStorage.removeItem(DRAFT); renderHistory(); alert('Disimpan ke Database (cara ke-2). Cek sheet POWERDATA.'); }catch(e2){ alert('Gagal kirim, disimpan lokal. Penyebab: '+e.message+'
+Cek: 1) Deploy sudah Anyone, 2) URL sudah /exec (bukan /dev), 3) Apps Script sudah di-Save. Data tetap aman di History Lokal.'); saveLocal(); } } }
 function rowToLine(d){ var h=document.getElementById('headerRow').value.split('|'); return h.map(function(k){ var v=d[k]!==undefined?String(d[k]):''; return v.replace(/\\t/g,' ').replace(/\\n/g,' '); }).join('\\t'); }
 function copyLastRow(){ var h=getHistory(); var d=h.length?h[0]:collect(); if(!d.pic||!d.site_id){ alert('Isi dulu form'); return; } navigator.clipboard.writeText(rowToLine(d)).then(function(){ alert('Baris tersalin. Tempel di Sheet.'); }); }
 function copyHeader(){ navigator.clipboard.writeText(document.getElementById('headerRow').value.replace(/\\|/g,'\\t')).then(function(){ alert('Header tersalin'); }); }
