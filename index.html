@@ -352,8 +352,43 @@ function renderDatasite(){ var el=document.getElementById('datasiteText'); if(el
 function saveDatasite(){ alert('DATASITE sekarang dari sheet SITEDATA, tidak bisa edit manual dari form. Edit di Sheet SITEDATA lalu klik Refresh.'); }
 function resetDatasite(){ loadSitesFromSheet(); }
 function handleSitesResponse(data){ if(data && data.result==='ok' && data.sites){ saveSites(data.sites); var cur=document.getElementById('site_id').value; if(cur) fillFromSite(cur); } else if(Array.isArray(data)){ saveSites(data); var cur2=document.getElementById('site_id').value; if(cur2) fillFromSite(cur2); } else { var st=document.getElementById('siteStatus'); if(st) st.innerHTML='<span class="site-no">Gagal muat SITEDATA: '+(data && data.message ? data.message : 'cek Apps Script')+'</span>'; var sel=document.getElementById('site_id'); if(sel) sel.innerHTML='<option value="">-- Gagal muat SITEDATA, klik Refresh --</option>'; } }
-function loadSitesFromSheet(){ var st=document.getElementById('siteStatus'); if(st) st.innerHTML='Memuat SITEDATA dari Sheet...'; var url=(typeof AUTO_APPS_URL!=='undefined' && AUTO_APPS_URL)?AUTO_APPS_URL:localStorage.getItem(CFG); if(!url){ if(st) st.innerHTML='<span class="site-no">URL Apps Script belum diatur.</span>'; return; } var done=false; function loadViaJSONP(){ if(done) return; var cb='handleSitesResponse'; window[cb]=function(data){ done=true; handleSitesResponse(data); }; var s=document.createElement('script'); s.src=url+'?action=getSites&callback='+cb+'&_='+Date.now(); s.onerror=function(){ if(!done && st) st.innerHTML='<span class="site-no">Gagal muat SITEDATA. Cek: 1) Apps Script sudah Save + New Version, 2) Who has access: Anyone, 3) Tab SITEDATA ada isinya. Klik Refresh untuk coba lagi.</span>'; }; document.body.appendChild(s); setTimeout(function(){ try{document.body.removeChild(s);}catch(e){} }, 8000); } try{ fetch(url+'?action=getSites&_='+Date.now(), {method:'GET', redirect:'follow'}).then(function(r){ return r.text(); }).then(function(t){ try{ var j=JSON.parse(t); if(j && j.sites){ done=true; handleSitesResponse(j); return; } }catch(e){} loadViaJSONP(); }).catch(function(){ loadViaJSONP(); }); }catch(e){ loadViaJSONP(); } setTimeout(function(){ if(!done && SITES.length===0 && st && st.innerHTML.indexOf('Memuat')!==-1){ loadViaJSONP(); } }, 5000); }
-
+function handleGviz(json){
+  try{
+    var st=document.getElementById('siteStatus');
+    if(!json || !json.table || !json.table.rows){ throw new Error('no table'); }
+    var cols=json.table.cols.map(function(c){ return (c.label||'').toString().toLowerCase().trim(); });
+    function findCol(names){ for(var i=0;i<cols.length;i++){ for(var j=0;j<names.length;j++){ if(cols[i]===names[j] || cols[i].indexOf(names[j])!==-1) return i; } } return -1; }
+    var cId=findCol(['site id','siteid','id']); var cName=findCol(['site name','sitename','nama']); var cCluster=findCol(['cluster']); var cKab=findCol(['kabupaten','kab']); var cOba=findCol(['oba']); var cCls=findCol(['site class','class','kelas']); var cLat=findCol(['latitude','lat']); var cLng=findCol(['longitude','lng','long']);
+    if(cId===-1) cId=0; if(cName===-1) cName=1; if(cCluster===-1) cCluster=2; if(cKab===-1) cKab=3; if(cOba===-1) cOba=4; if(cCls===-1) cCls=5; if(cLat===-1) cLat=6; if(cLng===-1) cLng=7;
+    function cell(row, idx){ var c=row.c[idx]; if(!c) return ''; if(c.f!==undefined && c.f!==null && c.f!=='') return String(c.f); if(c.v!==undefined && c.v!==null) return String(c.v); return ''; }
+    var sites=[];
+    json.table.rows.forEach(function(r){ var id=cell(r,cId).trim(); if(!id) return; sites.push({id:id, name:cell(r,cName).trim(), cluster:cell(r,cCluster).trim(), kab:cell(r,cKab).trim(), oba:cell(r,cOba).trim(), cls:cell(r,cCls).trim(), lat:cell(r,cLat).trim(), lng:cell(r,cLng).trim()}); });
+    if(sites.length){ saveSites(sites); var cur=document.getElementById('site_id').value; if(cur) fillFromSite(cur); return; }
+    throw new Error('empty');
+  }catch(e){
+    loadSitesViaAppsScript();
+  }
+}
+function loadSitesViaAppsScript(){
+  var st=document.getElementById('siteStatus');
+  var url=(typeof AUTO_APPS_URL!=='undefined' && AUTO_APPS_URL)?AUTO_APPS_URL:localStorage.getItem(CFG);
+  if(!url){ if(st) st.innerHTML='<span class="site-no">URL Apps Script belum diatur.</span>'; return; }
+  var cb='handleSitesResponse'; window[cb]=handleSitesResponse;
+  var s=document.createElement('script'); s.src=url+'?action=getSites&callback='+cb+'&_='+Date.now();
+  s.onerror=function(){ if(st) st.innerHTML='<span class="site-no">Gagal muat SITEDATA. Cek: 1) Sheet dibagikan Anyone with link can view, 2) Tab SITEDATA ada isinya, 3) Apps Script sudah New Version. Klik Refresh.</span>'; };
+  document.body.appendChild(s); setTimeout(function(){ try{document.body.removeChild(s);}catch(e){} }, 8000);
+}
+function loadSitesFromSheet(){
+  var st=document.getElementById('siteStatus'); if(st) st.innerHTML='Memuat SITEDATA dari Sheet...';
+  var SHEET_ID='1hrv2APNCmdz1T-ieWF7ZOcZyDdBvUqDPRSX8w7V4jVk';
+  window.handleGviz=handleGviz;
+  var s=document.createElement('script');
+  s.src='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:json&sheet=SITEDATA&headers=1&callback=handleGviz&_='+Date.now();
+  s.onerror=function(){ loadSitesViaAppsScript(); };
+  document.body.appendChild(s);
+  setTimeout(function(){ try{document.body.removeChild(s);}catch(e){} }, 8000);
+  setTimeout(function(){ if(SITES.length===0 && st && st.innerHTML.indexOf('Memuat')!==-1){ loadSitesViaAppsScript(); } }, 6000);
+}
 function nowStr(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0'); }
 function toggleCard(el){ var body=el.parentElement.querySelector('.card-body'); if(!body) return; var open=body.style.display!=='none'; body.style.display=open?'none':'block'; el.querySelector('.chev').textContent=open?'\u25B6':'\u25BC'; }
 function updateProgress(){ var req=['pic','site_id']; var filled=req.filter(function(id){ return document.getElementById(id).value.trim()!==''; }).length; var pct=Math.round((filled/req.length)*100); document.getElementById('bar').style.width=pct+'%'; }
