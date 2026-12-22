@@ -6,15 +6,15 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}body{margin:0;background:#f6f7fb;color:#1a1a2e}
 header{background:#fff;border-top:6px solid;border-image:linear-gradient(90deg,#ed1c24,#a1006b,#001a70) 1;padding:14px 18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-h1{margin:0;font-size:22px} .sub{color:#666;font-size:12px} .wrap{padding:14px 18px;max-width:1600px;margin:auto}
+h1{margin:0;font-size:22px} .sub{color:#666;font-size:12px} .wrap{padding:14px 18px;max-width:1920px;margin:auto}.main{display:grid;grid-template-columns:36% 1fr;gap:12px;align-items:start}.main .card{margin-bottom:0;min-width:0}.mapcard{position:sticky;top:12px}@media(max-width:1100px){.main{grid-template-columns:1fr}.mapcard{position:static}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .kpi{background:#fff;border:1px solid #e3e6ef;border-radius:10px;padding:12px;cursor:pointer}.kpi b{font-size:28px;display:block}.kpi span{font-size:12px;color:#555}
 .card{background:#fff;border:1px solid #e3e6ef;border-radius:10px;padding:12px;margin-bottom:12px}
-#map{height:380px;border-radius:8px;z-index:0}.legend{font-size:12px;margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
+#map{height:calc(100vh - 285px);min-height:480px;border-radius:8px;z-index:0}.legend{font-size:12px;margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #999;vertical-align:-1px;margin-right:4px}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}input,select,button{font-family:Arial;font-size:13px;padding:8px;border:1px solid #ccd;border-radius:8px;background:#fff}
 button{background:linear-gradient(90deg,#ed1c24,#a1006b);color:#fff;border:0;cursor:pointer;font-weight:bold}
-.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.3}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:11px;line-height:1.3}
 th{font-size:11px;text-transform:uppercase;background:#eef0f7;padding:6px 8px;text-align:left;white-space:nowrap;cursor:pointer}
 td{padding:6px 8px;border-top:1px solid #e7e9f2;vertical-align:top}tr:nth-child(even) td{background:#fafbfe}
 tr.old td{background:#fff1f2}.nowrap{white-space:nowrap}.badge{font-size:10px;font-weight:bold;padding:2px 6px;border-radius:20px;white-space:nowrap}
@@ -25,14 +25,14 @@ tr.old td{background:#fff1f2}.nowrap{white-space:nowrap}.badge{font-size:10px;fo
 <div style="text-align:right"><div id="clock" style="font-weight:bold"></div><button onclick="loadData()">Refresh</button> <button onclick="copyWA()">Copy Laporan WA</button></div></header>
 <div class="wrap">
 <div class="kpis" id="kpis"></div>
-<div class="card"><b>Peta Sebaran Site Down</b><div id="map"></div><div class="legend" id="legend"></div></div>
+<div class="main"><div class="card mapcard"><b>Peta Sebaran Site Down</b><div id="map"></div><div class="legend" id="legend"></div></div>
 <div class="card"><div class="controls">
 <input id="q" placeholder="Cari Site ID / Site Name" oninput="render()">
 <select id="fCluster" onchange="render()"><option value="">Semua Cluster</option></select>
 <select id="fProblem" onchange="render()"><option value="">Semua Problem</option></select>
 <select id="fClass" onchange="render()"><option value="">Semua Class</option></select>
 <button onclick="resetF()">Reset</button></div>
-<div class="tbl"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div></div>
+<div class="tbl"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div></div></div>
 </div>
 <script>
 const SHEET="https://docs.google.com/spreadsheets/d/1HsQ-0k_8fNtq_FgpxCItbyn_96vI1GgAUlHtGbe3mT8/gviz/tq?tqx=out:csv";
