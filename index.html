@@ -5,12 +5,12 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}body{margin:0;background:#f6f7fb;color:#1a1a2e}
-header{background:#fff;border-top:6px solid;border-image:linear-gradient(90deg,#ed1c24,#a1006b,#001a70) 1;padding:14px 18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-h1{margin:0;font-size:22px} .sub{color:#666;font-size:12px} .wrap{padding:14px 18px;max-width:1920px;margin:auto}.main{display:grid;grid-template-columns:36% 1fr;gap:12px;align-items:start}.main .card{margin-bottom:0;min-width:0}.mapcard{position:sticky;top:12px}@media(max-width:1100px){.main{grid-template-columns:1fr}.mapcard{position:static}}
+header{background:#fff;max-width:1400px;margin:12px auto 0;width:calc(100% - 36px);border:1px solid #e3e6ef;border-top:6px solid #ed1c24;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+h1{margin:0;font-size:22px} .sub{color:#666;font-size:12px} .wrap{padding:12px 0;max-width:1400px;width:calc(100% - 36px);margin:auto}.main{display:grid;grid-template-columns:36% 1fr;gap:12px;align-items:start}.main .card{margin-bottom:0;min-width:0}.mapcard{position:sticky;top:12px}@media(max-width:1100px){.main{grid-template-columns:1fr}.mapcard{position:static}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .kpi{background:#fff;border:1px solid #e3e6ef;border-radius:10px;padding:12px;cursor:pointer}.kpi b{font-size:28px;display:block}.kpi span{font-size:12px;color:#555}
 .card{background:#fff;border:1px solid #e3e6ef;border-radius:10px;padding:12px;margin-bottom:12px}
-#map{width:100%;aspect-ratio:6.2/5.6;border-radius:8px;z-index:0;background:#aad3df}.legend{font-size:12px;margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
+#map{width:100%;aspect-ratio:5.7/5.0;background:#aad3df;border-radius:8px;z-index:0}.legend{font-size:12px;margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #999;vertical-align:-1px;margin-right:4px}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}input,select,button{font-family:Arial;font-size:13px;padding:8px;border:1px solid #ccd;border-radius:8px;background:#fff}
 button{background:linear-gradient(90deg,#ed1c24,#a1006b);color:#fff;border:0;cursor:pointer;font-weight:bold}
@@ -21,7 +21,7 @@ tr.old td{background:#fff1f2}.nowrap{white-space:nowrap}.badge{font-size:10px;fo
 .POWER{background:#fee2e2;color:#b91c1c}.IMPACT{background:#fef9c3;color:#854d0e}.TRANSPORT{background:#ffedd5;color:#c2410c}.HARDWARE{background:#e5e7eb;color:#111}.OTHERS{background:#dbeafe;color:#1d4ed8}
 .pin{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}
 </style></head><body>
-<header><div><h1>SITE DOWN NOP TERNATE</h1><div class="sub" id="status">Memuat data...</div></div>
+<header><div><h1>SITE DOWN NOP TERNATE</h1><div class="sub" id="status"></div></div>
 <div style="text-align:right"><div id="clock" style="font-weight:bold"></div><button onclick="loadData()">Refresh</button> <button onclick="copyWA()">Copy Laporan WA</button></div></header>
 <div class="wrap">
 <div class="kpis" id="kpis"></div>
@@ -39,7 +39,7 @@ const SHEET="https://docs.google.com/spreadsheets/d/1HsQ-0k_8fNtq_FgpxCItbyn_96v
 const COORD={SNN056:[-1.85,125.92],SNN015:[-1.98,124.95],SNN014:[-1.88,124.52],SNN012:[-1.93,124.42],SNN013:[-1.84,124.58],SSU056:[0.04,128.88],TOB126:[1.72,128.03],SSU057:[-0.04,129.46],NTI125:[-0.06,129.44],LBA034:[-0.11,129.43],NTI110:[-0.13,129.41]};
 const FALLBACK=[["1","","2026-12-20 17:05:30","SNN056","FALABISAHAYA","Silver","Sanana","2G","4G","POWER","IMPACT HUB SNN012","SEMENTARA DI FU"],["2","","2026-12-20 17:05:31","SNN015","LOSSENGTALIABU","Silver","Taliabu","2G","4G","IMPACT HUB SITE","IMPACT HUB SNN012","IMPACT SITE"],["3","","2026-12-20 17:05:31","SNN014","KAWALOTALIABU","Bronze","Taliabu","2G","4G","IMPACT HUB SITE","IMPACT HUB SNN012","IMPACT SITE"],["4","","2026-12-20 17:05:31","SNN012","PANCURANTALIABU","Bronze","Taliabu","2G","4G","IMPACT HUB SITE","POWER OFF - ENGINE JEBOL DAN COMCASE ((TSP000000036600))","IMPACT SITE"],["5","","2026-12-20 17:05:51","SNN013","HOLBOTATALIABU","Bronze","Taliabu","2G","4G","POWER","IMPACT HUB SNN012","SEMENTARA DI FU KE MITRA (TSP00000036600)"],["6","","2026-12-22 7:58:33","SSU056","B2GDESASAKAM","Bronze","Patani","2G","4G","POWER","POWER OFF - SEDANG FU KE TIM | PIC : MUNAWAR & TE JOSAM","TIM OTW SITE"],["7","","2026-12-22 9:39:01","TOB126","KAKARAPULAU","Bronze","Tobelo","2G","4G","POWER","PLN OFF - SITE PULAU TIDAK ADA CME","SITE PULAU"],["8","","2026-12-22 10:54:33","SSU057","B2GSANAFKACEPO","Bronze","Patani","2G","4G","POWER","PLN OFF - SITE PULAU TIDAK ADA CME","SITE PULAU"],["9","","2026-12-22 10:54:33","NTI125","N3TSANAFI","Bronze","Patani","2G","4G","POWER","PLN OFF - SITE PULAU TIDAK ADA CME","SITE PULAU"],["10","","2026-12-22 11:49:38","LBA034","COMBATCKDGEBE","Gold","Patani","2G","4G","POWER","PLN OFF - SITE PULAU TIDAK ADA CME","SITE PULAU"],["11","","2026-12-22 12:12:52","NTI110","N3TKAPALEOGEBE","Platinum","Patani","2G","4G","POWER","PLN OFF - SITE PULAU TIDAK ADA CME","SITE PULAU"]];
 let rows=[],markers=[];
-const MALUT=L.latLngBounds([[-2.75,123.85],[2.85,130.05]]);
+const MALUT=L.latLngBounds([[-2.45,124.15],[2.55,129.85]]);
 const map=L.map('map',{maxBounds:MALUT,maxBoundsViscosity:1.0,minZoom:6,maxZoom:15,zoomSnap:0.1,zoomDelta:0.5});
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
 function fitMalut(){map.invalidateSize();map.fitBounds(MALUT,{padding:[0,0]})}
@@ -49,7 +49,7 @@ const COLOR={'POWER':'red','TRANSPORT':'orange','IMPACT HUB':'#eab308','HARDWARE
 function parseCSV(t){let r=[],c='',row=[],q=false;for(let i=0;i<t.length;i++){let ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','){row.push(c);c=''}else if(ch=='\n'){row.push(c);r.push(row);row=[];c=''}else if(ch!='\r')c+=ch}if(c||row.length){row.push(c);r.push(row)}return r}
 function dur(t){let d=Date.now()-new Date(t.replace(' ','T'));if(isNaN(d))return'';let m=Math.floor(d/60000);return Math.floor(m/1440)+' Hari '+Math.floor(m%1440/60)+' Jam '+(m%60)+' Menit'}
 function hours(t){return (Date.now()-new Date(t.replace(' ','T')))/36e5}
-async function loadData(){try{let t=await(await fetch(SHEET+'&t='+Date.now())).text();let a=parseCSV(t).slice(1).filter(r=>r[3]);if(!a.length)throw 0;rows=a;status.textContent='Live • Last update '+new Date().toLocaleString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT'}
+async function loadData(){try{let ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);let t=await(await fetch(SHEET+'&t='+Date.now(),{signal:ctl.signal})).text();let a=parseCSV(t).slice(1).filter(r=>r[3]);if(!a.length)throw 0;rows=a;status.textContent='Live • Last update '+new Date().toLocaleString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT'}
 catch(e){rows=FALLBACK;status.textContent='Data terakhir (offline)'}fillFilters();render()}
 function fillFilters(){[['fCluster',6],['fProblem',9],['fClass',5]].forEach(([id,i])=>{let s=document.getElementById(id),v=s.value;let vals=[...new Set(rows.map(r=>r[i]).filter(Boolean))];s.innerHTML='<option value="">'+s.options[0].text+'</option>'+vals.map(x=>`<option>${x}</option>`).join('');s.value=v})}
 function filtered(){let q=document.getElementById('q').value.toLowerCase();return rows.filter(r=>(!q||(r[3]+r[4]).toLowerCase().includes(q))&&(!fCluster.value||r[6]==fCluster.value)&&(!fProblem.value||r[9]==fProblem.value)&&(!fClass.value||r[5]==fClass.value)).sort((a,b)=>new Date(a[2])-new Date(b[2]))}
@@ -67,5 +67,5 @@ m.on('click',()=>document.getElementById('row-'+r[3])?.scrollIntoView({behavior:
 function resetF(){q.value='';fCluster.value='';fProblem.value='';fClass.value='';render()}
 function copyWA(){let f=filtered();let t=`SITE DOWN NOP TERNATE\nTotal: ${f.length} site\n`+f.map(r=>`- ${r[3]} ${r[4]} (${r[6]}) ${r[9]} | ${dur(r[2])}`).join('\n');navigator.clipboard.writeText(t);alert('Laporan WA tersalin')}
 setInterval(()=>{clock.textContent=new Date().toLocaleString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT'},1000);
-setInterval(loadData,60000);setInterval(render,60000);loadData();
+rows=FALLBACK;fillFilters();render();setInterval(loadData,60000);setInterval(render,60000);loadData();
 </script></body></html>
