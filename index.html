@@ -10,7 +10,7 @@ h1{margin:0;font-size:22px} .sub{color:#666;font-size:12px} .wrap{padding:14px 1
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .kpi{background:#fff;border:1px solid #e3e6ef;border-radius:10px;padding:12px;cursor:pointer}.kpi b{font-size:28px;display:block}.kpi span{font-size:12px;color:#555}
 .card{background:#fff;border:1px solid #e3e6ef;border-radius:10px;padding:12px;margin-bottom:12px}
-#map{height:calc(100vh - 285px);min-height:480px;border-radius:8px;z-index:0}.legend{font-size:12px;margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
+#map{width:100%;aspect-ratio:6.2/5.6;border-radius:8px;z-index:0;background:#aad3df}.legend{font-size:12px;margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #999;vertical-align:-1px;margin-right:4px}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}input,select,button{font-family:Arial;font-size:13px;padding:8px;border:1px solid #ccd;border-radius:8px;background:#fff}
 button{background:linear-gradient(90deg,#ed1c24,#a1006b);color:#fff;border:0;cursor:pointer;font-weight:bold}
@@ -40,11 +40,10 @@ const COORD={SNN056:[-1.85,125.92],SNN015:[-1.98,124.95],SNN014:[-1.88,124.52],S
 const FALLBACK=[["1","","2026-12-20 17:05:30","SNN056","FALABISAHAYA","Silver","Sanana","2G","4G","POWER","IMPACT HUB SNN012","SEMENTARA DI FU"],["2","","2026-12-20 17:05:31","SNN015","LOSSENGTALIABU","Silver","Taliabu","2G","4G","IMPACT HUB SITE","IMPACT HUB SNN012","IMPACT SITE"],["3","","2026-12-20 17:05:31","SNN014","KAWALOTALIABU","Bronze","Taliabu","2G","4G","IMPACT HUB SITE","IMPACT HUB SNN012","IMPACT SITE"],["4","","2026-12-20 17:05:31","SNN012","PANCURANTALIABU","Bronze","Taliabu","2G","4G","IMPACT HUB SITE","POWER OFF - ENGINE JEBOL DAN COMCASE ((TSP000000036600))","IMPACT SITE"],["5","","2026-12-20 17:05:51","SNN013","HOLBOTATALIABU","Bronze","Taliabu","2G","4G","POWER","IMPACT HUB SNN012","SEMENTARA DI FU KE MITRA (TSP00000036600)"],["6","","2026-12-22 7:58:33","SSU056","B2GDESASAKAM","Bronze","Patani","2G","4G","POWER","POWER OFF - SEDANG FU KE TIM | PIC : MUNAWAR & TE JOSAM","TIM OTW SITE"],["7","","2026-12-22 9:39:01","TOB126","KAKARAPULAU","Bronze","Tobelo","2G","4G","POWER","PLN OFF - SITE PULAU TIDAK ADA CME","SITE PULAU"],["8","","2026-12-22 10:54:33","SSU057","B2GSANAFKACEPO","Bronze","Patani","2G","4G","POWER","PLN OFF - SITE PULAU TIDAK ADA CME","SITE PULAU"],["9","","2026-12-22 10:54:33","NTI125","N3TSANAFI","Bronze","Patani","2G","4G","POWER","PLN OFF - SITE PULAU TIDAK ADA CME","SITE PULAU"],["10","","2026-12-22 11:49:38","LBA034","COMBATCKDGEBE","Gold","Patani","2G","4G","POWER","PLN OFF - SITE PULAU TIDAK ADA CME","SITE PULAU"],["11","","2026-12-22 12:12:52","NTI110","N3TKAPALEOGEBE","Platinum","Patani","2G","4G","POWER","PLN OFF - SITE PULAU TIDAK ADA CME","SITE PULAU"]];
 let rows=[],markers=[];
 const MALUT=L.latLngBounds([[-2.75,123.85],[2.85,130.05]]);
-const map=L.map('map',{maxBounds:MALUT,maxBoundsViscosity:1.0,minZoom:7,maxZoom:15,worldCopyJump:false}).fitBounds(MALUT);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',bounds:MALUT,noWrap:true}).addTo(map);
-// Tutup area di luar Kepulauan Maluku Utara
-L.polygon([[[-90,-180],[-90,180],[90,180],[90,-180]],[[-2.75,123.85],[-2.75,130.05],[2.85,130.05],[2.85,123.85]]],{color:'none',fillColor:'#e8ebf3',fillOpacity:1,interactive:false}).addTo(map);
-L.rectangle(MALUT,{color:'#a1006b',weight:1.5,fill:false,interactive:false}).addTo(map);
+const map=L.map('map',{maxBounds:MALUT,maxBoundsViscosity:1.0,minZoom:6,maxZoom:15,zoomSnap:0.1,zoomDelta:0.5});
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+function fitMalut(){map.invalidateSize();map.fitBounds(MALUT,{padding:[0,0]})}
+fitMalut();setTimeout(fitMalut,300);window.addEventListener('resize',fitMalut);
 function cat(p){p=(p||'').toUpperCase();if(p.includes('POWER'))return'POWER';if(p.includes('TRANSPORT'))return'TRANSPORT';if(p.includes('IMPACT'))return'IMPACT HUB';if(p.includes('HARDWARE'))return'HARDWARE';return'OTHERS'}
 const COLOR={'POWER':'red','TRANSPORT':'orange','IMPACT HUB':'#eab308','HARDWARE':'black','OTHERS':'blue'};
 function parseCSV(t){let r=[],c='',row=[],q=false;for(let i=0;i<t.length;i++){let ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','){row.push(c);c=''}else if(ch=='\n'){row.push(c);r.push(row);row=[];c=''}else if(ch!='\r')c+=ch}if(c||row.length){row.push(c);r.push(row)}return r}
@@ -64,7 +63,7 @@ markers.forEach(m=>map.removeLayer(m));markers=[];
 f.forEach(r=>{let c=COORD[r[3]];if(!c)return;let icon=L.divIcon({className:'',html:`<div class="pin" style="background:${COLOR[cat(r[9])]}"></div>`,iconSize:[18,18]});
 let m=L.marker(c,{icon}).addTo(map).bindPopup(`<b>${r[3]} ${r[4]}</b><br>${r[6]} • ${r[5]}<br>${r[9]}<br>${dur(r[2])}<br>${r[10]||''}`);
 m.on('click',()=>document.getElementById('row-'+r[3])?.scrollIntoView({behavior:'smooth',block:'center'}));markers.push(m)});
-if(markers.length){let b=L.featureGroup(markers).getBounds().pad(0.15);map.fitBounds(b.intersects(MALUT)?b:MALUT)}}
+}
 function resetF(){q.value='';fCluster.value='';fProblem.value='';fClass.value='';render()}
 function copyWA(){let f=filtered();let t=`SITE DOWN NOP TERNATE\nTotal: ${f.length} site\n`+f.map(r=>`- ${r[3]} ${r[4]} (${r[6]}) ${r[9]} | ${dur(r[2])}`).join('\n');navigator.clipboard.writeText(t);alert('Laporan WA tersalin')}
 setInterval(()=>{clock.textContent=new Date().toLocaleString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT'},1000);
