@@ -6,7 +6,7 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}body{margin:0;background:#f6f7fb;color:#1a1a2e}
 header{background:#fff;max-width:1400px;width:calc(100% - 36px);margin:12px auto 0;border:1px solid #e3e6ef;border-top:6px solid #ed1c24;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-h1{margin:0;font-size:22px} .sub{color:#666;font-size:12px} .wrap{padding:12px 0;max-width:1400px;width:calc(100% - 36px);margin:auto}.main{display:grid;grid-template-columns:36% 1fr;gap:12px;align-items:start}.main .card{margin-bottom:0;min-width:0}.mapcard{position:sticky;top:12px}@media(max-width:800px){.main{grid-template-columns:1fr}.mapcard{position:static}}.floatmenu{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:1000;background:#fff;border:1px solid #e3e6ef;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:8px;display:flex;flex-direction:column;gap:6px}.floatmenu button{background:#fff;color:#1a1a2e;border:1px solid transparent;border-radius:12px;padding:10px 8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px}.floatmenu button:hover{background:#f6f7fb}.floatmenu button.active{background:linear-gradient(135deg,#ed1c24,#a1006b);color:#fff}.floatmenu .ic{font-size:20px;line-height:1}.poimain{display:grid;grid-template-columns:55% 1fr;gap:12px;align-items:start}.poimain .card{margin:0;min-width:0}#poiMap{width:100%;height:calc(100vh - 230px);min-height:480px;border-radius:8px;background:#aad3df;z-index:0}.poilist{max-height:calc(100vh - 230px);overflow:auto}.poilist tr{cursor:pointer}.poilist tr:hover td{background:#fff1f2}@media(max-width:900px){.poimain{grid-template-columns:1fr}#poiMap{height:420px;min-height:0}.poilist{max-height:420px}}
+h1{margin:0;font-size:22px} .sub{color:#666;font-size:12px} .wrap{padding:12px 0;max-width:1400px;width:calc(100% - 36px);margin:auto}.main{display:grid;grid-template-columns:36% 1fr;gap:12px;align-items:start}.main .card{margin-bottom:0;min-width:0}.mapcard{position:sticky;top:12px}@media(max-width:800px){.main{grid-template-columns:1fr}.mapcard{position:static}}.floatmenu{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:1000;background:#fff;border:1px solid #e3e6ef;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:8px;display:flex;flex-direction:column;gap:6px}.floatmenu button{background:#fff;color:#1a1a2e;border:1px solid transparent;border-radius:12px;padding:10px 8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px}.floatmenu button:hover{background:#f6f7fb}.floatmenu button.active{background:linear-gradient(135deg,#ed1c24,#a1006b);color:#fff}.floatmenu .ic{font-size:20px;line-height:1}.poimain{display:grid;grid-template-columns:40% 1fr;gap:12px;align-items:start}.poimain .card{margin:0;min-width:0}#poiMap{width:100%;height:calc(100vh - 230px);min-height:480px;border-radius:8px;background:#aad3df;z-index:0}.poilist{max-height:calc(100vh - 230px);overflow:auto}.poilist tr{cursor:pointer}.poilist tr:hover td{background:#fff1f2}.poilist td{white-space:nowrap}.st-up{background:#dcfce7;color:#15803d}.st-down{background:#fee2e2;color:#b91c1c}@media(max-width:900px){.poimain{grid-template-columns:1fr}#poiMap{height:420px;min-height:0}.poilist{max-height:420px}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .kpi{background:#fff;border:1px solid #e3e6ef;border-radius:10px;padding:12px;cursor:pointer}.kpi b{font-size:28px;display:block}.kpi span{font-size:12px;color:#555}
 .card{background:#fff;border:1px solid #e3e6ef;border-radius:10px;padding:12px;margin-bottom:12px}
@@ -71,14 +71,20 @@ catch(e){poiStatus.textContent='Sheet POI belum bisa dibaca. Pastikan ada tab be
 function renderPOI(){let q=poiQ.value.toLowerCase();
 let f=poiRows.filter(r=>!q||r.join(' ').toLowerCase().includes(q));
 poiCount.textContent='('+f.length+' POI)';
-poiHeadEl=document.getElementById('poiHead');poiHeadEl.innerHTML=poiHead.map(h=>`<th>${h}</th>`).join('');
-poiBody.innerHTML=f.map((r,i)=>`<tr onclick="focusPOI(${poiRows.indexOf(r)})">${r.map(c=>`<td>${c||''}</td>`).join('')}</tr>`).join('');
+let showI=poiHead.map((h,i)=>i).filter(i=>i!==latI&&i!==lngI);
+let stI=poiHead.findIndex(h=>/status/i.test(h));
+poiHeadEl=document.getElementById('poiHead');poiHeadEl.innerHTML=showI.map(i=>`<th>${poiHead[i]}</th>`).join('');
+poiBody.innerHTML=f.map(r=>`<tr onclick="focusPOI(${poiRows.indexOf(r)})">${showI.map(i=>{
+let c=r[i]||'';
+if(i===stI){let up=/^up$/i.test(c.trim());return `<td><span class="badge ${up?'st-up':'st-down'}">${c}</span></td>`}
+return `<td>${c}</td>`}).join('')}</tr>`).join('');
 poiMarkers.forEach(m=>poiMap.removeLayer(m));poiMarkers=[];
 if(latI<0||lngI<0)return;
 f.forEach(r=>{let la=parseFloat(String(r[latI]).replace(',','.')),lo=parseFloat(String(r[lngI]).replace(',','.'));
 if(isNaN(la)||isNaN(lo))return;
-let icon=L.divIcon({className:'',html:'<div class="pin" style="background:#2563eb"></div>',iconSize:[18,18]});
-let m=L.marker([la,lo],{icon}).addTo(poiMap).bindPopup(poiHead.map((h,i)=>r[i]?`<b>${h}:</b> ${r[i]}`:'').filter(Boolean).join('<br>'));
+let stI2=poiHead.findIndex(h=>/status/i.test(h));let pinC=stI2>=0&&/^down$/i.test((r[stI2]||'').trim())?'#dc2626':'#16a34a';
+let icon=L.divIcon({className:'',html:`<div class="pin" style="background:${pinC}"></div>`,iconSize:[18,18]});
+let m=L.marker([la,lo],{icon}).addTo(poiMap).bindPopup(poiHead.map((h,i)=>i!==latI&&i!==lngI&&r[i]?`<b>${h}:</b> ${r[i]}`:'').filter(Boolean).join('<br>'));
 m._row=r;poiMarkers.push(m)})}
 function focusPOI(i){let r=poiRows[i];if(latI<0)return;
 let la=parseFloat(String(r[latI]).replace(',','.')),lo=parseFloat(String(r[lngI]).replace(',','.'));
