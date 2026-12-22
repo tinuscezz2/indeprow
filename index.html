@@ -6,7 +6,14 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}body{margin:0;background:#f6f7fb;color:#1a1a2e}
 header{background:#fff;max-width:1400px;width:calc(100% - 36px);margin:12px auto 0;border:1px solid #e3e6ef;border-top:6px solid #ed1c24;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-h1{margin:0;font-size:22px} .sub{color:#666;font-size:12px} .wrap{padding:12px 0;max-width:1400px;width:calc(100% - 36px);margin:auto}.main{display:grid;grid-template-columns:36% 1fr;gap:12px;align-items:start}.main .card{margin-bottom:0;min-width:0}.mapcard{position:sticky;top:12px}@media(max-width:800px){.main{grid-template-columns:1fr}.mapcard{position:static}}.floatmenu{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:1000;background:#fff;border:1px solid #e3e6ef;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:8px;display:flex;flex-direction:column;gap:6px}.floatmenu button{background:#fff;color:#1a1a2e;border:1px solid transparent;border-radius:12px;padding:10px 8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px}.floatmenu button:hover{background:#f6f7fb}.floatmenu button.active{background:linear-gradient(135deg,#ed1c24,#a1006b);color:#fff}.floatmenu .ic{font-size:20px;line-height:1}.poimain{display:grid;grid-template-columns:40% 1fr;gap:12px;align-items:start}.poimain .card{margin:0;min-width:0}#poiMap{width:100%;height:calc(100vh - 230px);min-height:480px;border-radius:8px;background:#aad3df;z-index:0}.poilist{max-height:calc(100vh - 230px);overflow:auto}.poilist tr{cursor:pointer}.poilist tr:hover td{background:#fff1f2}.poilist td{white-space:nowrap}.st-up{background:#dcfce7;color:#15803d}.st-down{background:#fee2e2;color:#b91c1c}@media(max-width:900px){.poimain{grid-template-columns:1fr}#poiMap{height:420px;min-height:0}.poilist{max-height:420px}}
+h1{margin:0;font-size:22px} .sub{color:#666;font-size:12px} .wrap{padding:12px 0;max-width:1400px;width:calc(100% - 36px);margin:auto}.main{display:grid;grid-template-columns:36% 1fr;gap:12px;align-items:start}.main .card{margin-bottom:0;min-width:0}.mapcard{position:sticky;top:12px}@media(max-width:800px){.main{grid-template-columns:1fr}.mapcard{position:static}}.floatmenu{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:1000;background:#fff;border:1px solid #e3e6ef;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:8px;display:flex;flex-direction:column;gap:6px}.floatmenu button{background:#fff;color:#1a1a2e;border:1px solid transparent;border-radius:12px;padding:10px 8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px}.floatmenu button:hover{background:#f6f7fb}.floatmenu button.active{background:linear-gradient(135deg,#ed1c24,#a1006b);color:#fff}.floatmenu .ic{font-size:20px;line-height:1}.poimain{display:grid;grid-template-columns:40% 1fr;gap:12px;align-items:stretch}.poimain .card{margin:0;min-width:0;display:flex;flex-direction:column}#poiMap{width:100%;flex:1;min-height:480px;margin-top:8px;border-radius:8px;background:#aad3df;z-index:0}.poilist{overflow-x:auto}.poilist tr{cursor:pointer}.poilist tr:hover td{background:#fff1f2}.poilist td{white-space:nowrap}.st-up{background:#dcfce7;color:#15803d}.st-down{background:#fee2e2;color:#b91c1c}@media(max-width:900px){.poimain{grid-template-columns:1fr}#poiMap{height:420px;flex:none;min-height:0}}
+.xmas{position:relative;overflow:hidden;background:linear-gradient(100deg,#7f1d1d 0%,#14532d 55%,#052e16 100%)!important;border:0!important;color:#fff}
+.xmas .sub{color:#fecaca}.xmas input{position:relative;z-index:2;border:0}
+.xmas .lights{position:absolute;top:0;left:0;right:0;height:14px;display:flex;justify-content:space-around;pointer-events:none;z-index:1}
+.xmas .lights i{width:8px;height:8px;border-radius:50%;animation:blink 1.2s infinite alternate}
+@keyframes blink{from{opacity:.35;box-shadow:none}to{opacity:1;box-shadow:0 0 10px 3px currentColor}}
+.snow{position:absolute;top:-12px;color:#fff;pointer-events:none;z-index:1;animation:fall linear infinite;text-shadow:0 0 4px #fff}
+@keyframes fall{to{transform:translateY(110px) translateX(18px) rotate(180deg)}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .kpi{background:#fff;border:1px solid #e3e6ef;border-radius:10px;padding:12px;cursor:pointer}.kpi b{font-size:28px;display:block}.kpi span{font-size:12px;color:#555}
 .card{background:#fff;border:1px solid #e3e6ef;border-radius:10px;padding:12px;margin-bottom:12px}
@@ -36,8 +43,8 @@ tr.old td{background:#fff1f2}.nowrap{white-space:nowrap}.badge{font-size:10px;fo
 <div class="tbl"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div></div></div>
 </div>
 <div class="wrap" id="pagePOI" style="display:none">
-<div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-<div><b style="font-size:18px">POI NOP TERNATE</b><div class="sub" id="poiStatus">Sheet POI</div></div>
+<div class="card xmas" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+<div style="position:relative;z-index:2"><b style="font-size:18px">🎄 Live Monitoring POI NARU NOP TERNATE 🎅</b><div class="sub" id="poiStatus"></div></div>
 <input id="poiQ" placeholder="Cari POI..." oninput="renderPOI()" style="min-width:240px"></div>
 <div class="poimain">
 <div class="card"><b>Peta POI</b><div id="poiMap"></div></div>
@@ -61,12 +68,12 @@ if(!poiMap){poiMap=L.map('poiMap',{maxBounds:MALUT,maxBoundsViscosity:1.0,minZoo
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(poiMap)}
 setTimeout(()=>{poiMap.invalidateSize();poiMap.fitBounds(MALUT)},150);
 if(poiRows.length)return;
-poiStatus.textContent='Mengambil sheet POI...';
+poiStatus.textContent='Mengambil data POI...';
 try{let ctl=new AbortController();setTimeout(()=>ctl.abort(),10000);
 let t=await(await fetch(SHEET+'&sheet=POI&t='+Date.now(),{signal:ctl.signal})).text();
 let a=parseCSV(t).filter(r=>r.some(c=>c.trim()));poiHead=a[0];poiRows=a.slice(1);
 latI=poiHead.findIndex(h=>/lat/i.test(h));lngI=poiHead.findIndex(h=>/lon|lng|long/i.test(h));
-poiStatus.textContent='Live • Sheet POI • '+new Date().toLocaleString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT';renderPOI()}
+poiStatus.textContent='Live • '+new Date().toLocaleString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT';renderPOI()}
 catch(e){poiStatus.textContent='Sheet POI belum bisa dibaca. Pastikan ada tab bernama POI dan sheet Anyone with the link can view.'}}
 function renderPOI(){let q=poiQ.value.toLowerCase();
 let f=poiRows.filter(r=>!q||r.join(' ').toLowerCase().includes(q));
@@ -114,4 +121,15 @@ function resetF(){q.value='';fCluster.value='';fProblem.value='';fClass.value=''
 function copyWA(){let f=filtered();let t=`SITE DOWN NOP TERNATE\nTotal: ${f.length} site\n`+f.map(r=>`- ${r[3]} ${r[4]} (${r[6]}) ${r[9]} | ${dur(r[2])}`).join('\n');navigator.clipboard.writeText(t);alert('Laporan WA tersalin')}
 setInterval(()=>{clock.textContent=new Date().toLocaleString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT'},1000);
 rows=FALLBACK;fillFilters();render();setInterval(loadData,60000);setInterval(render,60000);loadData();
-</script></body></html>
+</script><script>
+(function(){let h=document.querySelector('.xmas');if(!h)return;
+let cols=['#f87171','#facc15','#4ade80','#60a5fa','#f472b6'];
+let L=document.createElement('div');L.className='lights';
+for(let i=0;i<28;i++){let d=document.createElement('i');d.style.background=cols[i%5];d.style.color=cols[i%5];d.style.animationDelay=(i*0.13)+'s';L.appendChild(d)}
+h.appendChild(L);
+for(let i=0;i<36;i++){let f=document.createElement('span');f.className='snow';f.textContent='❄';
+f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*10)+'px';
+f.style.opacity=.45+Math.random()*.55;f.style.animationDuration=(3.5+Math.random()*4)+'s';
+f.style.animationDelay=(-Math.random()*6)+'s';h.appendChild(f)}})();
+</script>
+</body></html>
