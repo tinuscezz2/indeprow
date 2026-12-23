@@ -6,13 +6,13 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}body{margin:0;background:#f6f7fb;color:#1a1a2e}
 header{background:#fff;max-width:1400px;width:calc(100% - 36px);margin:12px auto 0;border:1px solid #e3e6ef;border-top:6px solid #ed1c24;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-h1{margin:0;font-size:22px} .sub{color:#666;font-size:12px} .wrap{padding:12px 0;max-width:1400px;width:calc(100% - 36px);margin:auto}.main{display:grid;grid-template-columns:36% 1fr;gap:12px;align-items:start}.main .card{margin-bottom:0;min-width:0}.mapcard{position:sticky;top:12px}@media(max-width:800px){.main{grid-template-columns:1fr}.mapcard{position:static}}.floatmenu{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:1000;background:#fff;border:1px solid #e3e6ef;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:8px;display:flex;flex-direction:column;gap:6px}.floatmenu button{background:#fff;color:#1a1a2e;border:1px solid transparent;border-radius:12px;padding:10px 8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px}.floatmenu button:hover{background:#f6f7fb}.floatmenu button.active{background:linear-gradient(135deg,#ed1c24,#a1006b);color:#fff}.floatmenu .ic{font-size:20px;line-height:1}.poimain{display:grid;grid-template-columns:40% 1fr;gap:12px;align-items:stretch}.poimain .card{margin:0;min-width:0;display:flex;flex-direction:column}#poiMap{width:100%;flex:1;min-height:480px;margin-top:8px;border-radius:8px;background:#aad3df;z-index:0}.poilist{overflow-x:auto}.poilist tr{cursor:pointer}.poilist tr:hover td{background:#fff1f2}.poilist td{white-space:nowrap}.st-up{background:#dcfce7;color:#15803d}.st-down{background:#fee2e2;color:#b91c1c}@media(max-width:900px){.poimain{grid-template-columns:1fr}#poiMap{height:420px;flex:none;min-height:0}}
-.xmas{position:relative;overflow:hidden;background:linear-gradient(100deg,#7f1d1d 0%,#14532d 55%,#052e16 100%)!important;border:0!important;color:#fff}
-.xmas .sub{color:#fecaca}.xmas input{position:relative;z-index:2;border:0}
+h1{margin:0;font-size:22px} .sub{color:#666;font-size:12px} .wrap{padding:12px 0;max-width:1400px;width:calc(100% - 36px);margin:auto}.main{display:grid;grid-template-columns:36% 1fr;gap:12px;align-items:start}.main .card{margin-bottom:0;min-width:0}.mapcard{position:sticky;top:12px}@media(max-width:800px){.main{grid-template-columns:1fr}.mapcard{position:static}}.floatmenu{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:1000;background:#fff;border:1px solid #e3e6ef;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:8px;display:flex;flex-direction:column;gap:6px}.floatmenu button{background:#fff;color:#1a1a2e;border:1px solid transparent;border-radius:12px;padding:10px 8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px}.floatmenu button:hover{background:#f6f7fb}.floatmenu button.active{background:linear-gradient(135deg,#ed1c24,#a1006b);color:#fff}.floatmenu .ic{font-size:20px;line-height:1}.poimain{display:grid;grid-template-columns:32% 1fr;gap:12px;align-items:stretch}.poimain .card{margin:0;min-width:0;display:flex;flex-direction:column}#poiMap{width:100%;flex:1;min-height:480px;margin-top:8px;border-radius:8px;background:#aad3df;z-index:0}.poilist{overflow-x:auto}.poilist tr{cursor:pointer}.poilist tr:hover td{background:#fff1f2}.poilist td{white-space:nowrap}.st-up{background:#dcfce7;color:#15803d}.st-down{background:#fee2e2;color:#b91c1c}@media(max-width:900px){.poimain{grid-template-columns:1fr}#poiMap{height:420px;flex:none;min-height:0}}
+.xmas{position:relative;overflow:hidden;background:linear-gradient(180deg,#f0f9ff,#e0f2fe 70%,#fff)!important;border:1px solid #bae6fd!important;border-bottom:4px solid #7dd3fc!important;color:#7f1d1d;padding:16px 18px 26px}
+.xmas .sub{color:#334155}.xmas input{border-radius:999px;padding:10px 16px;min-width:300px;box-shadow:0 2px 8px rgba(0,0,0,.06)}.santa{position:absolute;left:110px;bottom:-6px;font-size:52px;z-index:1}.tree{position:absolute;left:24px;bottom:-4px;font-size:44px;z-index:1}.deer{position:absolute;right:36px;bottom:-4px;font-size:40px;z-index:1}.poikpis{display:flex;gap:0;align-items:stretch;background:#fff;border:1px solid #e3e6ef;border-radius:12px;padding:8px 14px;margin-bottom:12px;flex-wrap:wrap}.poikpi{flex:1;display:flex;align-items:center;gap:10px;padding:4px 16px;min-width:180px}.poikpi+.poikpi{border-left:3px solid #e5e7eb}.poikpi .orn{font-size:26px}.poikpi small{font-weight:bold;letter-spacing:.5px;color:#334155}.poikpi b{margin-left:auto;font-size:26px}.syncbox{display:flex;align-items:center;gap:12px;color:#64748b;font-size:12px;padding-left:16px}.syncbox button{background:#14532d;border-radius:999px;padding:9px 16px}.xmas input{position:relative;z-index:2;border:0}
 .xmas .lights{position:absolute;top:0;left:0;right:0;height:14px;display:flex;justify-content:space-around;pointer-events:none;z-index:1}
 .xmas .lights i{width:8px;height:8px;border-radius:50%;animation:blink 1.2s infinite alternate}
 @keyframes blink{from{opacity:.35;box-shadow:none}to{opacity:1;box-shadow:0 0 10px 3px currentColor}}
-.snow{position:absolute;top:-12px;color:#fff;pointer-events:none;z-index:1;animation:fall linear infinite;text-shadow:0 0 4px #fff}
+.snow{position:absolute;top:-12px;color:#38bdf8;pointer-events:none;z-index:1;animation:fall linear infinite;text-shadow:0 0 4px #fff}
 @keyframes fall{to{transform:translateY(110px) translateX(18px) rotate(180deg)}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .kpi{background:#fff;border:1px solid #e3e6ef;border-radius:10px;padding:12px;cursor:pointer}.kpi b{font-size:28px;display:block}.kpi span{font-size:12px;color:#555}
@@ -44,11 +44,21 @@ tr.old td{background:#fff1f2}.nowrap{white-space:nowrap}.badge{font-size:10px;fo
 </div>
 <div class="wrap" id="pagePOI" style="display:none">
 <div class="card xmas" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-<div style="position:relative;z-index:2"><b style="font-size:18px">🎄 Live Monitoring POI NARU NOP TERNATE 🎅</b><div class="sub" id="poiStatus"></div></div>
-<input id="poiQ" placeholder="Cari POI..." oninput="renderPOI()" style="min-width:240px"></div>
+<div style="position:relative;z-index:2"><b style="font-size:19px">🎄 Live Monitoring POI NARU NOP TERNATE 🦌</b><div class="sub" id="poiStatus"></div></div>
+<input id="poiQ" placeholder="Cari POI..." oninput="renderPOI()"><span class="tree">🎄</span><span class="santa">🎅</span><span class="deer">🦌</span></div>
+<div class="poikpis">
+<div class="poikpi"><span class="orn">🟡</span><small>TOTAL SITE POI</small><b id="kpiPoiTotal">0</b></div>
+<div class="poikpi" style="border-left-color:#16a34a"><span class="orn">🟢</span><small>TOTAL UP</small><b id="kpiPoiUp" style="color:#15803d">0</b></div>
+<div class="poikpi" style="border-left-color:#dc2626"><span class="orn">🔴</span><small>TOTAL DOWN</small><b id="kpiPoiDown" style="color:#b91c1c">0</b></div>
+<div class="syncbox"><span id="poiSync">Terakhir sync - • auto 30 dtk</span><button onclick="loadPOI(true)">⟳ Sync Sekarang</button></div>
+</div>
 <div class="poimain">
-<div class="card"><b>Peta POI</b><div id="poiMap"></div></div>
-<div class="card"><b>List POI</b> <span class="sub" id="poiCount"></span>
+<div class="card"><div style="display:flex;justify-content:space-between"><b>Peta POI</b>
+<span class="sub"><i class="dot" style="background:#16a34a"></i>UP&nbsp;&nbsp;<i class="dot" style="background:#dc2626"></i>DOWN</span></div>
+<div id="poiMap"></div><div class="sub" id="poiNote" style="margin-top:8px">Klik baris list atau pin untuk fokus.</div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:start">
+<div><b>List POI</b><div class="sub" id="poiCount"></div></div>
+<div style="letter-spacing:6px">🎄❄️⭐🔔🎁🦌❄️🎄</div></div>
 <div class="tbl poilist"><table><thead><tr id="poiHead"></tr></thead><tbody id="poiBody"></tbody></table></div></div>
 </div></div>
 <script>
@@ -67,25 +77,33 @@ async function goPOIPage(){pageHome.style.display='none';pagePOI.style.display='
 if(!poiMap){poiMap=L.map('poiMap',{maxBounds:MALUT,maxBoundsViscosity:1.0,minZoom:6,maxZoom:16,zoomSnap:0.1});
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(poiMap)}
 setTimeout(()=>{poiMap.invalidateSize();poiMap.fitBounds(MALUT)},150);
-if(poiRows.length)return;
-poiStatus.textContent='Mengambil data POI...';
+if(!poiRows.length)loadPOI()}
+async function loadPOI(force){
+poiStatus.textContent='Live • '+new Date().toLocaleString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT';
 try{let ctl=new AbortController();setTimeout(()=>ctl.abort(),10000);
 let t=await(await fetch(SHEET+'&sheet=POI&t='+Date.now(),{signal:ctl.signal})).text();
 let a=parseCSV(t).filter(r=>r.some(c=>c.trim()));poiHead=a[0];poiRows=a.slice(1);
 latI=poiHead.findIndex(h=>/lat/i.test(h));lngI=poiHead.findIndex(h=>/lon|lng|long/i.test(h));
-poiStatus.textContent='Live • '+new Date().toLocaleString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT';renderPOI()}
-catch(e){poiStatus.textContent='Sheet POI belum bisa dibaca. Pastikan ada tab bernama POI dan sheet Anyone with the link can view.'}}
+poiSync.textContent='Terakhir sync '+new Date().toLocaleTimeString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT • auto 30 dtk';renderPOI()}
+catch(e){poiSync.textContent='Sync gagal, coba Sync Sekarang'}}
 function renderPOI(){let q=poiQ.value.toLowerCase();
 let f=poiRows.filter(r=>!q||r.join(' ').toLowerCase().includes(q));
 poiCount.textContent='('+f.length+' POI)';
-let showI=poiHead.map((h,i)=>i).filter(i=>i!==latI&&i!==lngI);
-let stI=poiHead.findIndex(h=>/status/i.test(h));
-poiHeadEl=document.getElementById('poiHead');poiHeadEl.innerHTML=showI.map(i=>`<th>${poiHead[i]}</th>`).join('');
+let stI=poiHead.findIndex(h=>/^status$/i.test(h.trim()));
+kpiPoiTotal.textContent=poiRows.length;
+kpiPoiUp.textContent=poiRows.filter(r=>/^up$/i.test((r[stI]||'').trim())).length;
+kpiPoiDown.textContent=poiRows.filter(r=>/^down$/i.test((r[stI]||'').trim())).length;
+let want=[/site\s*id/i,/site\s*name/i,/poi\s*name/i,/^status$/i,/alarm/i,/pic|mbp/i,/backup/i];
+let showI=want.map(rx=>poiHead.findIndex(h=>rx.test(h))).filter(i=>i>=0);
+if(showI.length<3)showI=poiHead.map((h,i)=>i).filter(i=>i!==latI&&i!==lngI);
+poiHeadEl=document.getElementById('poiHead');poiHeadEl.innerHTML=showI.map(i=>`<th>${/pic|mbp/i.test(poiHead[i])?'PIC - MBP TEAM STATUS':poiHead[i].toUpperCase()}</th>`).join('');
 poiBody.innerHTML=f.map(r=>`<tr onclick="focusPOI(${poiRows.indexOf(r)})">${showI.map(i=>{
 let c=r[i]||'';
+if(/pic/i.test(poiHead[i])&&!/mbp/i.test(poiHead[i])){let j=poiHead.findIndex(h=>/mbp/i.test(h));if(j>=0&&r[j])c=c+' - '+r[j]}
+if(/pic|mbp/i.test(poiHead[i]))return `<td><span class="badge st-up">${c}</span></td>`;
 if(i===stI){let up=/^up$/i.test(c.trim());return `<td><span class="badge ${up?'st-up':'st-down'}">${c}</span></td>`}
 return `<td>${c}</td>`}).join('')}</tr>`).join('');
-poiMarkers.forEach(m=>poiMap.removeLayer(m));poiMarkers=[];
+poiMarkers.forEach(m=>poiMap.removeLayer(m));poiMarkers=[];poiNote.textContent='Klik baris list atau pin untuk fokus. '+f.length+' pin dari koordinat tab POI.';
 if(latI<0||lngI<0)return;
 f.forEach(r=>{let la=parseFloat(String(r[latI]).replace(',','.')),lo=parseFloat(String(r[lngI]).replace(',','.'));
 if(isNaN(la)||isNaN(lo))return;
@@ -120,7 +138,7 @@ m.on('click',()=>document.getElementById('row-'+r[3])?.scrollIntoView({behavior:
 function resetF(){q.value='';fCluster.value='';fProblem.value='';fClass.value='';render()}
 function copyWA(){let f=filtered();let t=`SITE DOWN NOP TERNATE\nTotal: ${f.length} site\n`+f.map(r=>`- ${r[3]} ${r[4]} (${r[6]}) ${r[9]} | ${dur(r[2])}`).join('\n');navigator.clipboard.writeText(t);alert('Laporan WA tersalin')}
 setInterval(()=>{clock.textContent=new Date().toLocaleString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT'},1000);
-rows=FALLBACK;fillFilters();render();setInterval(loadData,60000);setInterval(render,60000);loadData();
+rows=FALLBACK;fillFilters();render();setInterval(()=>{if(pagePOI.style.display!=='none')loadPOI()},30000);setInterval(loadData,60000);setInterval(render,60000);loadData();
 </script><script>
 (function(){let h=document.querySelector('.xmas');if(!h)return;
 let cols=['#f87171','#facc15','#4ade80','#60a5fa','#f472b6'];
