@@ -5,122 +5,48 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}body{margin:0;background:#f6f7fb;color:#1a1a2e}
-header{background:#fff;max-width:1400px;width:calc(100% - 36px);margin:12px auto 0;border:1px solid #e3e6ef;border-top:6px solid #ed1c24;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-h1{margin:0;font-size:22px} .sub{color:#666;font-size:12px} .wrap{padding:12px 0;max-width:1400px;width:calc(100% - 36px);margin:auto}.main{display:grid;grid-template-columns:36% 1fr;gap:12px;align-items:start}.main .card{margin-bottom:0;min-width:0}.mapcard{position:sticky;top:12px}@media(max-width:800px){.main{grid-template-columns:1fr}.mapcard{position:static}}.floatmenu{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:1000;background:#fff;border:1px solid #e3e6ef;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:8px;display:flex;flex-direction:column;gap:6px}.floatmenu button{background:#fff;color:#1a1a2e;border:1px solid transparent;border-radius:12px;padding:10px 8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px}.floatmenu button:hover{background:#f6f7fb}.floatmenu button.active{background:linear-gradient(135deg,#ed1c24,#a1006b);color:#fff}.floatmenu .ic{font-size:20px;line-height:1}.poimain{display:grid;grid-template-columns:32% 1fr;gap:12px;align-items:stretch}.poimain .card{margin:0;min-width:0;display:flex;flex-direction:column}#poiMap{width:100%;flex:1;min-height:480px;margin-top:8px;border-radius:8px;background:#aad3df;z-index:0}.poilist{overflow-x:auto}.poilist tr{cursor:pointer}.poilist tr:hover td{background:#fff1f2}.poilist td{white-space:nowrap}.st-up{background:#dcfce7;color:#15803d}.st-down{background:#fee2e2;color:#b91c1c}@media(max-width:900px){.poimain{grid-template-columns:1fr}#poiMap{height:420px;flex:none;min-height:0}}
-.xmas{position:relative;overflow:hidden;background:linear-gradient(180deg,#f0f9ff,#e0f2fe 70%,#fff)!important;border:1px solid #bae6fd!important;border-bottom:4px solid #7dd3fc!important;color:#7f1d1d;padding:16px 18px 26px}
-.xmas .sub{color:#334155}.xmas input{border-radius:999px;padding:10px 16px;min-width:300px;box-shadow:0 2px 8px rgba(0,0,0,.06)}.santa{position:absolute;left:110px;bottom:-6px;font-size:52px;z-index:1}.tree{position:absolute;left:24px;bottom:-4px;font-size:44px;z-index:1}.deer{position:absolute;right:36px;bottom:-4px;font-size:40px;z-index:1}.poikpis{display:flex;gap:0;align-items:stretch;background:#fff;border:1px solid #e3e6ef;border-radius:12px;padding:8px 14px;margin-bottom:12px;flex-wrap:wrap}.poikpi{flex:1;display:flex;align-items:center;gap:10px;padding:4px 16px;min-width:180px}.poikpi+.poikpi{border-left:3px solid #e5e7eb}.poikpi .orn{font-size:26px}.poikpi small{font-weight:bold;letter-spacing:.5px;color:#334155}.poikpi b{margin-left:auto;font-size:26px}.syncbox{display:flex;align-items:center;gap:12px;color:#64748b;font-size:12px;padding-left:16px}.syncbox button{background:#14532d;border-radius:999px;padding:9px 16px}.xmas input{position:relative;z-index:2;border:0}
-.xmas .lights{position:absolute;top:0;left:0;right:0;height:14px;display:flex;justify-content:space-around;pointer-events:none;z-index:1}
-.xmas .lights i{width:8px;height:8px;border-radius:50%;animation:blink 1.2s infinite alternate}
-@keyframes blink{from{opacity:.35;box-shadow:none}to{opacity:1;box-shadow:0 0 10px 3px currentColor}}
-.snow{position:absolute;top:-12px;color:#38bdf8;pointer-events:none;z-index:1;animation:fall linear infinite;text-shadow:0 0 4px #fff}
-@keyframes fall{to{transform:translateY(110px) translateX(18px) rotate(180deg)}}
+header{background:#fff;border-top:6px solid;border-image:linear-gradient(90deg,#ed1c24,#a1006b,#001a70) 1;padding:14px 18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+h1{margin:0;font-size:22px} .sub{color:#666;font-size:12px} .wrap{padding:14px 18px;max-width:1600px;margin:auto}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .kpi{background:#fff;border:1px solid #e3e6ef;border-radius:10px;padding:12px;cursor:pointer}.kpi b{font-size:28px;display:block}.kpi span{font-size:12px;color:#555}
 .card{background:#fff;border:1px solid #e3e6ef;border-radius:10px;padding:12px;margin-bottom:12px}
-#map{width:100%;aspect-ratio:5.7/5.0;background:#aad3df;border-radius:8px;z-index:0}.legend{font-size:12px;margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
+#map{height:380px;border-radius:8px;z-index:0}.legend{font-size:12px;margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #999;vertical-align:-1px;margin-right:4px}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}input,select,button{font-family:Arial;font-size:13px;padding:8px;border:1px solid #ccd;border-radius:8px;background:#fff}
 button{background:linear-gradient(90deg,#ed1c24,#a1006b);color:#fff;border:0;cursor:pointer;font-weight:bold}
-.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:11px;line-height:1.3}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.3}
 th{font-size:11px;text-transform:uppercase;background:#eef0f7;padding:6px 8px;text-align:left;white-space:nowrap;cursor:pointer}
 td{padding:6px 8px;border-top:1px solid #e7e9f2;vertical-align:top}tr:nth-child(even) td{background:#fafbfe}
 tr.old td{background:#fff1f2}.nowrap{white-space:nowrap}.badge{font-size:10px;font-weight:bold;padding:2px 6px;border-radius:20px;white-space:nowrap}
 .POWER{background:#fee2e2;color:#b91c1c}.IMPACT{background:#fef9c3;color:#854d0e}.TRANSPORT{background:#ffedd5;color:#c2410c}.HARDWARE{background:#e5e7eb;color:#111}.OTHERS{background:#dbeafe;color:#1d4ed8}
 .pin{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}
 </style></head><body>
-<nav class="floatmenu"><button id="menuBeranda" class="active" onclick="goBeranda()"><span class="ic">🏠</span>Beranda</button><button id="menuPOI" onclick="goPOIPage()"><span class="ic">📍</span>POI</button></nav>
-<header><div><h1>SITE DOWN NOP TERNATE</h1><div class="sub" id="status"></div></div>
+<header><div><h1>SITE DOWN NOP TERNATE</h1><div class="sub" id="status">Memuat data...</div></div>
 <div style="text-align:right"><div id="clock" style="font-weight:bold"></div><button onclick="loadData()">Refresh</button> <button onclick="copyWA()">Copy Laporan WA</button></div></header>
-<div class="wrap" id="pageHome">
+<div class="wrap">
 <div class="kpis" id="kpis"></div>
-<div class="main"><div class="card mapcard"><b>Peta Sebaran Site Down</b><div id="map"></div><div class="legend" id="legend"></div></div>
+<div class="card"><b>Peta Sebaran Site Down</b><div id="map"></div><div class="legend" id="legend"></div></div>
 <div class="card"><div class="controls">
 <input id="q" placeholder="Cari Site ID / Site Name" oninput="render()">
 <select id="fCluster" onchange="render()"><option value="">Semua Cluster</option></select>
 <select id="fProblem" onchange="render()"><option value="">Semua Problem</option></select>
 <select id="fClass" onchange="render()"><option value="">Semua Class</option></select>
 <button onclick="resetF()">Reset</button></div>
-<div class="tbl"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div></div></div>
+<div class="tbl"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div></div>
 </div>
-<div class="wrap" id="pagePOI" style="display:none">
-<div class="card xmas" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-<div style="position:relative;z-index:2"><b style="font-size:19px">🎄 Live Monitoring POI NARU NOP TERNATE 🦌</b><div class="sub" id="poiStatus"></div></div>
-<input id="poiQ" placeholder="Cari POI..." oninput="renderPOI()"><span class="tree">🎄</span><span class="santa">🎅</span><span class="deer">🦌</span></div>
-<div class="poikpis">
-<div class="poikpi"><span class="orn">🟡</span><small>TOTAL SITE POI</small><b id="kpiPoiTotal">0</b></div>
-<div class="poikpi" style="border-left-color:#16a34a"><span class="orn">🟢</span><small>TOTAL UP</small><b id="kpiPoiUp" style="color:#15803d">0</b></div>
-<div class="poikpi" style="border-left-color:#dc2626"><span class="orn">🔴</span><small>TOTAL DOWN</small><b id="kpiPoiDown" style="color:#b91c1c">0</b></div>
-<div class="syncbox"><span id="poiSync">Terakhir sync - • auto 30 dtk</span><button onclick="loadPOI(true)">⟳ Sync Sekarang</button></div>
-</div>
-<div class="poimain">
-<div class="card"><div style="display:flex;justify-content:space-between"><b>Peta POI</b>
-<span class="sub"><i class="dot" style="background:#16a34a"></i>UP&nbsp;&nbsp;<i class="dot" style="background:#dc2626"></i>DOWN</span></div>
-<div id="poiMap"></div><div class="sub" id="poiNote" style="margin-top:8px">Klik baris list atau pin untuk fokus.</div></div>
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:start">
-<div><b>List POI</b><div class="sub" id="poiCount"></div></div>
-<div style="letter-spacing:6px">🎄❄️⭐🔔🎁🦌❄️🎄</div></div>
-<div class="tbl poilist"><table><thead><tr id="poiHead"></tr></thead><tbody id="poiBody"></tbody></table></div></div>
-</div></div>
 <script>
 const SHEET="https://docs.google.com/spreadsheets/d/1HsQ-0k_8fNtq_FgpxCItbyn_96vI1GgAUlHtGbe3mT8/gviz/tq?tqx=out:csv";
 const COORD={SNN056:[-1.85,125.92],SNN015:[-1.98,124.95],SNN014:[-1.88,124.52],SNN012:[-1.93,124.42],SNN013:[-1.84,124.58],SSU056:[0.04,128.88],TOB126:[1.72,128.03],SSU057:[-0.04,129.46],NTI125:[-0.06,129.44],LBA034:[-0.11,129.43],NTI110:[-0.13,129.41]};
 const FALLBACK=[["1","","2026-12-20 17:05:30","SNN056","FALABISAHAYA","Silver","Sanana","2G","4G","POWER","IMPACT HUB SNN012","SEMENTARA DI FU"],["2","","2026-12-20 17:05:31","SNN015","LOSSENGTALIABU","Silver","Taliabu","2G","4G","IMPACT HUB SITE","IMPACT HUB SNN012","IMPACT SITE"],["3","","2026-12-20 17:05:31","SNN014","KAWALOTALIABU","Bronze","Taliabu","2G","4G","IMPACT HUB SITE","IMPACT HUB SNN012","IMPACT SITE"],["4","","2026-12-20 17:05:31","SNN012","PANCURANTALIABU","Bronze","Taliabu","2G","4G","IMPACT HUB SITE","POWER OFF - ENGINE JEBOL DAN COMCASE ((TSP000000036600))","IMPACT SITE"],["5","","2026-12-20 17:05:51","SNN013","HOLBOTATALIABU","Bronze","Taliabu","2G","4G","POWER","IMPACT HUB SNN012","SEMENTARA DI FU KE MITRA (TSP00000036600)"],["6","","2026-12-22 7:58:33","SSU056","B2GDESASAKAM","Bronze","Patani","2G","4G","POWER","POWER OFF - SEDANG FU KE TIM | PIC : MUNAWAR & TE JOSAM","TIM OTW SITE"],["7","","2026-12-22 9:39:01","TOB126","KAKARAPULAU","Bronze","Tobelo","2G","4G","POWER","PLN OFF - SITE PULAU TIDAK ADA CME","SITE PULAU"],["8","","2026-12-22 10:54:33","SSU057","B2GSANAFKACEPO","Bronze","Patani","2G","4G","POWER","PLN OFF - SITE PULAU TIDAK ADA CME","SITE PULAU"],["9","","2026-12-22 10:54:33","NTI125","N3TSANAFI","Bronze","Patani","2G","4G","POWER","PLN OFF - SITE PULAU TIDAK ADA CME","SITE PULAU"],["10","","2026-12-22 11:49:38","LBA034","COMBATCKDGEBE","Gold","Patani","2G","4G","POWER","PLN OFF - SITE PULAU TIDAK ADA CME","SITE PULAU"],["11","","2026-12-22 12:12:52","NTI110","N3TKAPALEOGEBE","Platinum","Patani","2G","4G","POWER","PLN OFF - SITE PULAU TIDAK ADA CME","SITE PULAU"]];
 let rows=[],markers=[];
-const MALUT=L.latLngBounds([[-2.45,124.15],[2.55,129.85]]);
-const map=L.map('map',{maxBounds:MALUT,maxBoundsViscosity:1.0,minZoom:6,maxZoom:15,zoomSnap:0.1,zoomDelta:0.5});
+const map=L.map('map').setView([0.2,127.3],7);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
-function fitMalut(){map.invalidateSize();map.fitBounds(MALUT,{padding:[0,0]})}
-fitMalut();setTimeout(fitMalut,300);window.addEventListener('resize',()=>{if(pageHome.style.display!=='none')fitMalut()});
-let poiMap=null,poiRows=[],poiHead=[],poiMarkers=[],latI=-1,lngI=-1;
-function goBeranda(){pagePOI.style.display='none';pageHome.style.display='';menuBeranda.classList.add('active');menuPOI.classList.remove('active');window.scrollTo(0,0);setTimeout(fitMalut,100)}
-async function goPOIPage(){pageHome.style.display='none';pagePOI.style.display='';menuPOI.classList.add('active');menuBeranda.classList.remove('active');window.scrollTo(0,0);
-if(!poiMap){poiMap=L.map('poiMap',{maxBounds:MALUT,maxBoundsViscosity:1.0,minZoom:6,maxZoom:16,zoomSnap:0.1});
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(poiMap)}
-setTimeout(()=>{poiMap.invalidateSize();poiMap.fitBounds(MALUT)},150);
-if(!poiRows.length)loadPOI()}
-async function loadPOI(force){
-poiStatus.textContent='Live • '+new Date().toLocaleString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT';
-try{let ctl=new AbortController();setTimeout(()=>ctl.abort(),10000);
-let t=await(await fetch(SHEET+'&sheet=POI&t='+Date.now(),{signal:ctl.signal})).text();
-let a=parseCSV(t).filter(r=>r.some(c=>c.trim()));poiHead=a[0];poiRows=a.slice(1);
-latI=poiHead.findIndex(h=>/lat/i.test(h));lngI=poiHead.findIndex(h=>/lon|lng|long/i.test(h));
-poiSync.textContent='Terakhir sync '+new Date().toLocaleTimeString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT • auto 30 dtk';renderPOI()}
-catch(e){poiSync.textContent='Sync gagal, coba Sync Sekarang'}}
-function renderPOI(){let q=poiQ.value.toLowerCase();
-let f=poiRows.filter(r=>!q||r.join(' ').toLowerCase().includes(q));
-poiCount.textContent='('+f.length+' POI)';
-let stI=poiHead.findIndex(h=>/^status$/i.test(h.trim()));
-kpiPoiTotal.textContent=poiRows.length;
-kpiPoiUp.textContent=poiRows.filter(r=>/^up$/i.test((r[stI]||'').trim())).length;
-kpiPoiDown.textContent=poiRows.filter(r=>/^down$/i.test((r[stI]||'').trim())).length;
-let want=[/site\s*id/i,/site\s*name/i,/poi\s*name/i,/^status$/i,/alarm/i,/pic|mbp/i,/backup/i];
-let showI=want.map(rx=>poiHead.findIndex(h=>rx.test(h))).filter(i=>i>=0);
-if(showI.length<3)showI=poiHead.map((h,i)=>i).filter(i=>i!==latI&&i!==lngI);
-poiHeadEl=document.getElementById('poiHead');poiHeadEl.innerHTML=showI.map(i=>`<th>${/pic|mbp/i.test(poiHead[i])?'PIC - MBP TEAM STATUS':poiHead[i].toUpperCase()}</th>`).join('');
-poiBody.innerHTML=f.map(r=>`<tr onclick="focusPOI(${poiRows.indexOf(r)})">${showI.map(i=>{
-let c=r[i]||'';
-if(/pic/i.test(poiHead[i])&&!/mbp/i.test(poiHead[i])){let j=poiHead.findIndex(h=>/mbp/i.test(h));if(j>=0&&r[j])c=c+' - '+r[j]}
-if(/pic|mbp/i.test(poiHead[i]))return `<td><span class="badge st-up">${c}</span></td>`;
-if(i===stI){let up=/^up$/i.test(c.trim());return `<td><span class="badge ${up?'st-up':'st-down'}">${c}</span></td>`}
-return `<td>${c}</td>`}).join('')}</tr>`).join('');
-poiMarkers.forEach(m=>poiMap.removeLayer(m));poiMarkers=[];poiNote.textContent='Klik baris list atau pin untuk fokus. '+f.length+' pin dari koordinat tab POI.';
-if(latI<0||lngI<0)return;
-f.forEach(r=>{let la=parseFloat(String(r[latI]).replace(',','.')),lo=parseFloat(String(r[lngI]).replace(',','.'));
-if(isNaN(la)||isNaN(lo))return;
-let stI2=poiHead.findIndex(h=>/status/i.test(h));let pinC=stI2>=0&&/^down$/i.test((r[stI2]||'').trim())?'#dc2626':'#16a34a';
-let icon=L.divIcon({className:'',html:`<div class="pin" style="background:${pinC}"></div>`,iconSize:[18,18]});
-let m=L.marker([la,lo],{icon}).addTo(poiMap).bindPopup(poiHead.map((h,i)=>i!==latI&&i!==lngI&&r[i]?`<b>${h}:</b> ${r[i]}`:'').filter(Boolean).join('<br>'));
-m._row=r;poiMarkers.push(m)})}
-function focusPOI(i){let r=poiRows[i];if(latI<0)return;
-let la=parseFloat(String(r[latI]).replace(',','.')),lo=parseFloat(String(r[lngI]).replace(',','.'));
-if(isNaN(la)||isNaN(lo))return;poiMap.flyTo([la,lo],12,{duration:1});
-let m=poiMarkers.find(x=>x._row===r);if(m)setTimeout(()=>m.openPopup(),1050)}
 function cat(p){p=(p||'').toUpperCase();if(p.includes('POWER'))return'POWER';if(p.includes('TRANSPORT'))return'TRANSPORT';if(p.includes('IMPACT'))return'IMPACT HUB';if(p.includes('HARDWARE'))return'HARDWARE';return'OTHERS'}
 const COLOR={'POWER':'red','TRANSPORT':'orange','IMPACT HUB':'#eab308','HARDWARE':'black','OTHERS':'blue'};
 function parseCSV(t){let r=[],c='',row=[],q=false;for(let i=0;i<t.length;i++){let ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','){row.push(c);c=''}else if(ch=='\n'){row.push(c);r.push(row);row=[];c=''}else if(ch!='\r')c+=ch}if(c||row.length){row.push(c);r.push(row)}return r}
 function dur(t){let d=Date.now()-new Date(t.replace(' ','T'));if(isNaN(d))return'';let m=Math.floor(d/60000);return Math.floor(m/1440)+' Hari '+Math.floor(m%1440/60)+' Jam '+(m%60)+' Menit'}
 function hours(t){return (Date.now()-new Date(t.replace(' ','T')))/36e5}
-async function loadData(){try{let ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);let t=await(await fetch(SHEET+'&t='+Date.now(),{signal:ctl.signal})).text();let a=parseCSV(t).slice(1).filter(r=>r[3]);if(!a.length)throw 0;rows=a;status.textContent='Live • Last update '+new Date().toLocaleString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT'}
+async function loadData(){try{let t=await(await fetch(SHEET+'&t='+Date.now())).text();let a=parseCSV(t).slice(1).filter(r=>r[3]);if(!a.length)throw 0;rows=a;status.textContent='Live • Last update '+new Date().toLocaleString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT'}
 catch(e){rows=FALLBACK;status.textContent='Data terakhir (offline)'}fillFilters();render()}
 function fillFilters(){[['fCluster',6],['fProblem',9],['fClass',5]].forEach(([id,i])=>{let s=document.getElementById(id),v=s.value;let vals=[...new Set(rows.map(r=>r[i]).filter(Boolean))];s.innerHTML='<option value="">'+s.options[0].text+'</option>'+vals.map(x=>`<option>${x}</option>`).join('');s.value=v})}
 function filtered(){let q=document.getElementById('q').value.toLowerCase();return rows.filter(r=>(!q||(r[3]+r[4]).toLowerCase().includes(q))&&(!fCluster.value||r[6]==fCluster.value)&&(!fProblem.value||r[9]==fProblem.value)&&(!fClass.value||r[5]==fClass.value)).sort((a,b)=>new Date(a[2])-new Date(b[2]))}
@@ -134,20 +60,9 @@ markers.forEach(m=>map.removeLayer(m));markers=[];
 f.forEach(r=>{let c=COORD[r[3]];if(!c)return;let icon=L.divIcon({className:'',html:`<div class="pin" style="background:${COLOR[cat(r[9])]}"></div>`,iconSize:[18,18]});
 let m=L.marker(c,{icon}).addTo(map).bindPopup(`<b>${r[3]} ${r[4]}</b><br>${r[6]} • ${r[5]}<br>${r[9]}<br>${dur(r[2])}<br>${r[10]||''}`);
 m.on('click',()=>document.getElementById('row-'+r[3])?.scrollIntoView({behavior:'smooth',block:'center'}));markers.push(m)});
-}
+if(markers.length)map.fitBounds(L.featureGroup(markers).getBounds().pad(0.15));}
 function resetF(){q.value='';fCluster.value='';fProblem.value='';fClass.value='';render()}
 function copyWA(){let f=filtered();let t=`SITE DOWN NOP TERNATE\nTotal: ${f.length} site\n`+f.map(r=>`- ${r[3]} ${r[4]} (${r[6]}) ${r[9]} | ${dur(r[2])}`).join('\n');navigator.clipboard.writeText(t);alert('Laporan WA tersalin')}
 setInterval(()=>{clock.textContent=new Date().toLocaleString('id-ID',{timeZone:'Asia/Jayapura'})+' WIT'},1000);
-rows=FALLBACK;fillFilters();render();setInterval(()=>{if(pagePOI.style.display!=='none')loadPOI()},30000);setInterval(loadData,60000);setInterval(render,60000);loadData();
-</script><script>
-(function(){let h=document.querySelector('.xmas');if(!h)return;
-let cols=['#f87171','#facc15','#4ade80','#60a5fa','#f472b6'];
-let L=document.createElement('div');L.className='lights';
-for(let i=0;i<28;i++){let d=document.createElement('i');d.style.background=cols[i%5];d.style.color=cols[i%5];d.style.animationDelay=(i*0.13)+'s';L.appendChild(d)}
-h.appendChild(L);
-for(let i=0;i<36;i++){let f=document.createElement('span');f.className='snow';f.textContent='❄';
-f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*10)+'px';
-f.style.opacity=.45+Math.random()*.55;f.style.animationDuration=(3.5+Math.random()*4)+'s';
-f.style.animationDelay=(-Math.random()*6)+'s';h.appendChild(f)}})();
-</script>
-</body></html>
+setInterval(loadData,60000);setInterval(render,60000);loadData();
+</script></body></html>
