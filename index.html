@@ -5,22 +5,22 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}body{margin:0;background:#f6f7fb;color:#1a1a2e}
-header{background:#fff;max-width:1400px;width:calc(100% - 36px);margin:12px auto 0;border:1px solid #e3e6ef;border-top:6px solid #ed1c24;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header{background:#fff;max-width:1600px;width:calc(100% - 36px);margin:12px auto 0;border:1px solid #e3e6ef;border-top:6px solid #ed1c24;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 h1{margin:0;font-size:22px}.sub{color:#666;font-size:12px}
-.wrap{padding:12px 0;max-width:1400px;width:calc(100% - 36px);margin:auto}
+.wrap{padding:12px 0;max-width:1600px;width:calc(100% - 36px);margin:auto}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .kpi{background:#fff;border:1px solid #e3e6ef;border-radius:10px;padding:12px}.kpi b{font-size:28px;display:block}.kpi span{font-size:12px;color:#555}
 .card{background:#fff;border:1px solid #e3e6ef;border-radius:10px;padding:12px;margin-bottom:12px}
-.main{display:grid;grid-template-columns:36% 1fr;gap:12px;align-items:start}.main .card{margin:0;min-width:0}.mapcard{position:sticky;top:12px}
+.main{display:grid;grid-template-columns:25% 1fr;gap:12px;align-items:start}.main .card{margin:0;min-width:0}.mapcard{position:sticky;top:12px}
 #map{width:100%;aspect-ratio:5.7/5.0;background:#aad3df;border-radius:8px;z-index:0}
 .legend{font-size:12px;margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #999;vertical-align:-1px;margin-right:4px}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 input,select,button{font-family:Arial;font-size:13px;padding:8px;border:1px solid #ccd;border-radius:8px;background:#fff}
 button{background:linear-gradient(90deg,#ed1c24,#a1006b);color:#fff;border:0;cursor:pointer;font-weight:bold}
-.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:11px;line-height:1.3}
-th{font-size:11px;text-transform:uppercase;background:#eef0f7;padding:6px 8px;text-align:left;white-space:nowrap}
-td{padding:6px 8px;border-top:1px solid #e7e9f2;vertical-align:top}tr:nth-child(even) td{background:#fafbfe}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:10.5px;table-layout:auto;line-height:1.3}
+th{font-size:10px;text-transform:uppercase;background:#eef0f7;padding:6px 8px;text-align:left;white-space:nowrap}
+td{padding:5px 6px;word-break:break-word;border-top:1px solid #e7e9f2;vertical-align:top}tr:nth-child(even) td{background:#fafbfe}
 tr.old td{background:#fff1f2}.nowrap{white-space:nowrap}
 .badge{font-size:10px;font-weight:bold;padding:2px 6px;border-radius:20px;white-space:nowrap}
 .POWER{background:#fee2e2;color:#b91c1c}.IMPACT{background:#fef9c3;color:#854d0e}.TRANSPORT{background:#ffedd5;color:#c2410c}
