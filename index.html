@@ -18,11 +18,11 @@ h1{margin:0;font-size:22px}.sub{color:#666;font-size:12px}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 input,select,button{font-family:Arial;font-size:13px;padding:8px;border:1px solid #ccd;border-radius:8px;background:#fff}
 button{background:linear-gradient(90deg,#ed1c24,#a1006b);color:#fff;border:0;cursor:pointer;font-weight:bold}
-.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:10.5px;table-layout:auto;line-height:1.3}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:11.5px;table-layout:auto;line-height:1.3}
 th{font-size:10px;text-transform:uppercase;background:#eef0f7;padding:6px 8px;text-align:left;white-space:nowrap}
 td{padding:5px 6px;word-break:break-word;border-top:1px solid #e7e9f2;vertical-align:top}tr:nth-child(even) td{background:#fafbfe}
 tr.old td{background:#fff1f2}.nowrap{white-space:nowrap}
-.badge{font-size:10px;font-weight:bold;padding:2px 6px;border-radius:20px;white-space:nowrap}
+.badge{font-size:11px;padding:3px 8px;font-weight:bold;padding:2px 6px;border-radius:20px;white-space:nowrap}
 .POWER{background:#fee2e2;color:#b91c1c}.IMPACT{background:#fef9c3;color:#854d0e}.TRANSPORT{background:#ffedd5;color:#c2410c}
 .HARDWARE{background:#e5e7eb;color:#111}.OTHERS{background:#dbeafe;color:#1d4ed8}
 .st-up{background:#dcfce7;color:#15803d}.st-down{background:#fee2e2;color:#b91c1c}
@@ -44,10 +44,10 @@ tr.old td{background:#fff1f2}.nowrap{white-space:nowrap}
 .poikpi .orn{font-size:26px}.poikpi small{font-weight:bold;letter-spacing:.5px;color:#334155}.poikpi b{margin-left:auto;font-size:26px}
 .syncbox{display:flex;align-items:center;gap:12px;color:#64748b;font-size:12px;padding-left:16px}
 .syncbox button{background:#14532d;border-radius:999px;padding:9px 16px}
-.poimain{display:grid;grid-template-columns:32% 1fr;gap:12px;align-items:stretch}
+.poimain{display:grid;grid-template-columns:28% 1fr;gap:12px;align-items:stretch}
 .poimain .card{margin:0;min-width:0;display:flex;flex-direction:column}
 #poiMap{width:100%;flex:1;min-height:480px;margin-top:8px;border-radius:8px;background:#aad3df;z-index:0}
-.poilist{overflow-x:auto}.poilist td{white-space:nowrap}.poilist tr{cursor:pointer}.poilist tr:hover td{background:#fff1f2}
+.poilist{overflow-x:auto}.poilist table{font-size:12.5px}.poilist th{font-size:11px;color:#0f172a;letter-spacing:.3px;padding:8px}.poilist td{white-space:nowrap;padding:7px 8px;color:#111827;font-weight:500;line-height:1.35}.poilist tr{cursor:pointer}.poilist tr:hover td{background:#fff1f2}
 @media(max-width:900px){.main,.poimain{grid-template-columns:1fr}.mapcard{position:static}#poiMap{height:420px;flex:none;min-height:0}}
 </style></head><body>
 <nav class="floatmenu">
@@ -166,13 +166,14 @@ kpiPoiTotal.textContent=poiRows.length;
 kpiPoiUp.textContent=poiRows.filter(r=>/^up$/i.test((r[stI]||'').trim())).length;
 kpiPoiDown.textContent=poiRows.filter(r=>/^down$/i.test((r[stI]||'').trim())).length;
 let picI=poiHead.findIndex(h=>/pic/i.test(h)&&!/backup|no\s*hp|nohp/i.test(h));
-let backupI=poiHead.findIndex(h=>/backup/i.test(h));
+let backupI=poiHead.findIndex(h=>/backup/i.test(h)&&!/time/i.test(h));
+let btimeI=poiHead.findIndex(h=>/backup\s*time/i.test(h));
 let nohpI=poiHead.findIndex(h=>/no\s*hp|nohp|whats\s*app|phone|telp|hp/i.test(h));
 let want=[/site\s*id/i,/site\s*name/i,/poi\s*name/i,/^status$/i,/alarm/i];
 let showI=want.map(rx=>poiHead.findIndex(h=>rx.test(h))).filter(i=>i>=0);
-if(showI.length<3)showI=poiHead.map((h,i)=>i).filter(i=>i!==latI&&i!==lngI&&i!==picI&&i!==backupI&&i!==nohpI);
-showI.push(-1);
-document.getElementById('poiHead').innerHTML=showI.map(i=>`<th>${i===-1?'PIC - BACKUP TEAM':poiHead[i].toUpperCase()}</th>`).join('');
+if(showI.length<3)showI=poiHead.map((h,i)=>i).filter(i=>i!==latI&&i!==lngI&&i!==picI&&i!==backupI&&i!==nohpI&&i!==btimeI);
+showI.push(-1); if(btimeI>=0)showI.push(btimeI);
+document.getElementById('poiHead').innerHTML=showI.map(i=>`<th>${i===-1?'PIC - BACKUP TEAM':i===btimeI?'BACKUP TIME':poiHead[i].toUpperCase()}</th>`).join('');
 poiBody.innerHTML=f.map(r=>`<tr onclick="focusPOI(${poiRows.indexOf(r)})">${showI.map(i=>{
 if(i===-1){
 let pic=(picI>=0?r[picI]:'')||'';
@@ -186,6 +187,7 @@ let badge=`<span class="badge" style="background:${col}">${label}</span>`;
 return `<td>${num?`<a href="https://wa.me/${num}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Chat WhatsApp ${pic}" style="text-decoration:none">${badge} 💬</a>`:badge}</td>`;
 }
 let c=r[i]||'';
+if(i===btimeI)return `<td style="font-weight:bold;color:#0f172a">${c||'-'}</td>`;
 if(i===stI){let up=/^up$/i.test(c.trim());return `<td><span class="badge ${up?'st-up':'st-down'}">${c}</span></td>`}
 return `<td>${c}</td>`}).join('')}</tr>`).join('');
 poiMarkers.forEach(m=>poiMap.removeLayer(m));poiMarkers=[];
